@@ -309,9 +309,9 @@
 \end{tcolorbox}
 
 \clearpage
-\section*{Blind LaTeX Audit}\label{sec:audit}
+\section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} Generated from {\footnotesize\texttt{MarketingDuopoly.\allowbreak lean}} alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer.}
+{\small\textbf{Audit protocol:} Generated from {\footnotesize\texttt{MarketingDuopoly.\allowbreak lean}} alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
 \end{tcolorbox}
 
 \medskip
@@ -332,7 +332,6 @@ $$L_{mn}=\begin{cases}\sum_{k} w_{mk} & m=n\\ -w_{mn} & m\ne n.\end{cases}$$
 \begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item {\footnotesize\texttt{aip}}: $v^\top=\mathbf 1^\top e^{-TL}$, i.e. $v_n=\sum_m (e^{-TL})_{mn}$ (column sums).
 \end{itemize}
-
 \subsubsection*{Response function}
 {\footnotesize\texttt{phi}}: $\displaystyle \phi(x,a,a')=\frac{x+a}{1+a+a'}$ for all real arguments ($0$ if the denominator vanishes).
 ({\footnotesize\texttt{phi\_\allowbreak mem\_\allowbreak Ioo}}: $x\in(0,1)$, $a,a'\ge0\Rightarrow\phi\in(0,1)$.)
@@ -344,7 +343,6 @@ $$L_{mn}=\begin{cases}\sum_{k} w_{mk} & m=n\\ -w_{mn} & m\ne n.\end{cases}$$
   \item $\rho$ is a \textbf{free positive vector}. The structure contains no network, and nothing requires $\rho=$ {\footnotesize\texttt{aip}}.
   \item {\footnotesize\texttt{opinion}}: $x_{\rm row,n}=x_{0,n}$, $x_{\rm col,n}=1-x_{0,n}$, so $x_{i,n}+x_{\bar\imath,n}=1$ and both are $>0$.
 \end{itemize}
-
 \textbf{Actions.} $\displaystyle A_i=\{a\in\mathbb R^V: 0\le a_n\le b_i\ \forall n,\ \sum_n a_n\le B_i\}$ (nonempty, convex, compact).
 
 \textbf{Payoffs} ({\footnotesize\texttt{game}}). With $\phi_n=\phi(x_{0,n},a_{{\rm row},n},a_{{\rm col},n})$ ({\footnotesize\texttt{postOpinion}}),
@@ -411,10 +409,10 @@ $$\beta_{i,n}(z)=\min\Big\{b_i,\max\Big\{0,\sqrt{\tfrac{\gamma_i\rho_n(x_{\bar\i
 $$\mu=\left(\frac{\sum_{n\in W_2}\sqrt{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}}{B_i-b_i|W_1|+|W_2|+\sum_{n\in W_2}z_n}\right)^2-\lambda_i.$$
 \begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{proposition2}}}. Let each $i$ have $\gamma_i>0$ or $\lambda_i>0$, and let $\sigma$ be Nash. Then there is $\mu:\text{Firm}\to\mathbb R$ such that
-  \item $\mu_i\ge0$ and $\mu_i(\sum_n\sigma_{i,n}-B_i)=0$;
-  \item $\sigma_{i,n}=f_{i,n}(\mu_i,\sigma_{\bar\imath})$ for all $i,n$;
-  \item for each $n$, one of: some firm has $\sigma_{i,n}=0$; or some firm has $\sigma_{i,n}=b_i$; or for \textbf{both} $i$: $0<\sigma_{i,n}<b_i$, $\lambda_i+\mu_i>0$, $k_i>0$ and
 \end{itemize}
+ 1. $\mu_i\ge0$ and $\mu_i(\sum_n\sigma_{i,n}-B_i)=0$;
+ 2. $\sigma_{i,n}=f_{i,n}(\mu_i,\sigma_{\bar\imath})$ for all $i,n$;
+ 3. for each $n$, one of: some firm has $\sigma_{i,n}=0$; or some firm has $\sigma_{i,n}=b_i$; or for \textbf{both} $i$: $0<\sigma_{i,n}<b_i$, $\lambda_i+\mu_i>0$, $k_i>0$ and
 $$\sigma_{i,n}=\Big(\frac{k_i}{k_i+k_{\bar\imath}}\Big)^2k_{\bar\imath}\,\rho_n-x_{i,n}.$$
 \begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{proposition2\_\allowbreak compare}}}. Same hypotheses, $i$ fixed: $\exists s>0$ such that for all $m,n$ at which both firms are strictly interior, $\sigma_{i,m}-\sigma_{i,n}=s(\rho_m-\rho_n)-(x_{i,m}-x_{i,n})$.
@@ -434,82 +432,39 @@ $$\frac{U_{\rm row}}{\gamma_{\rm row}}+\frac{U_{\rm col}}{\gamma_{\rm col}}=\sum
   \item \textbf{{\footnotesize\texttt{exampleProfile\_\allowbreak isNashEquilibrium}}}. Two nodes, $w_{01}=w_{10}=1$, zero diagonal, $T=1$, $\rho=$ {\footnotesize\texttt{aip}} $=(1,1)$, $x_0\equiv\frac12$, $\gamma=1$, $\lambda=\frac1{10}$, $b=3$, $B=10$: both firms spending $2$ at each node is Nash.
   \item \textbf{{\footnotesize\texttt{example\_\allowbreak unique}}}. Every Nash equilibrium of that example equals that profile.
 \end{itemize}
-
 \subsection*{3. Suspicions}
 
 \textbf{Overall.} I found no unsatisfiable hypothesis and no vacuous theorem. The example campaign satisfies the hypotheses of the main results, with an interior equilibrium. The points below are gaps in strength or scope, most serious first.
 
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{sorting\_\allowbreak remark\_\allowbreak fails}} is narrower than its name.}
-  \item $z=(0,9)$ is only a \emph{feasible} rival action. The pair is not claimed to be an equilibrium, so the theorem does not refute an ordering claim restricted to equilibria.
-  \item Its $\rho$ sums to about $34.9$. By {\footnotesize\texttt{sum\_\allowbreak aip}}, a two-node network without self-weights has $\sum v_n=2$, and self-weights can only lower this. So **this $\rho$ is not the {\footnotesize\texttt{aip}} of any two-node network**. This looks repairable, since only the products $\gamma_i\rho_n$ enter $s$, $M$ and $f$: rescale $\rho$ down and $\gamma$ up. The file does not do so.
-  \item It refutes "smaller index $\Rightarrow$ at least as much spend". It does not refute "smaller index $\Rightarrow$ funded first": {\footnotesize\texttt{alpha\_\allowbreak pos\_\allowbreak iff}} in fact supports that, and both nodes are funded in the witness. Which claim the source makes must be checked.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=2pt]
+    \item $z=(0,9)$ is only a \emph{feasible} rival action. The pair is not claimed to be an equilibrium, so the theorem does not refute an ordering claim restricted to equilibria.
+    \item Its $\rho$ sums to about $34.9$. By {\footnotesize\texttt{sum\_\allowbreak aip}}, a two-node network without self-weights has $\sum v_n=2$, and self-weights can only lower this. So **this $\rho$ is not the {\footnotesize\texttt{aip}} of any two-node network**. This looks repairable, since only the products $\gamma_i\rho_n$ enter $s$, $M$ and $f$: rescale $\rho$ down and $\gamma$ up. The file does not do so.
+    \item It refutes "smaller index $\Rightarrow$ at least as much spend". It does not refute "smaller index $\Rightarrow$ funded first": {\footnotesize\texttt{alpha\_\allowbreak pos\_\allowbreak iff}} in fact supports that, and both nodes are funded in the witness. Which claim the source makes must be checked.
+  \end{itemize}
   \item \textbf{The network and the game are not connected by any theorem.} {\footnotesize\texttt{Campaign}} takes any $\rho>0$. Only {\footnotesize\texttt{exampleCampaign}} sets $\rho=$ {\footnotesize\texttt{aip}}. No theorem says that $\sum_n\rho_n\phi_n$ is the total opinion at time $T$ when the dynamics start from the post-campaign opinions. This follows from {\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}} with $x(0)=$ {\footnotesize\texttt{postOpinion}}, but is not stated. The game results are more general as a result, so this is a presentation gap, not an error.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{Self-weights.} $L_{nn}$ includes $w_{nn}$, so with self-weights $L\mathbf 1\ne0$, constants are not preserved and $L$ is not a Laplacian in the usual sense. {\footnotesize\texttt{sum\_\allowbreak aip}} correctly assumes a zero diagonal. {\footnotesize\texttt{aip\_\allowbreak pos}} and {\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}} hold regardless. In {\footnotesize\texttt{aip\_\allowbreak eq\_\allowbreak one}} the hypothesis $\mathbf 1^\top L=0$ already forces a zero diagonal (sum it over the columns), so it means exactly "weight-balanced, no self-weights".
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{proposition2\_\allowbreak compare}} hides the slope.} It gives only \emph{some} $s>0$, not $s=(k_i/(k_i+k_{\bar\imath}))^2k_{\bar\imath}$, even though the proof uses that value. If no node is interior for both firms it is vacuous ($s=1$ is used); with only one, it is trivial.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{proposition2}} says little at boundary nodes.} If \emph{either} firm is at $0$ or at its cap at node $n$, part 3 gives no closed form, not even for the other firm; only the implicit formula in part 2 remains. The cases are not claimed to be exclusive. $\mu$ is existential, with no uniqueness.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item **The case $\mu+\lambda_i=0$ is patched by hand.** {\footnotesize\texttt{allocation}} returns $b_i$ there. Without the patch, Lean's $x/0=0$ would give $\alpha=-1-z_n$ and allocation $0$, which is wrong. The patch is the right limit when $\gamma_i>0$. If the source states the formula without this case, {\footnotesize\texttt{proposition1}} is a corrected version; {\footnotesize\texttt{proposition1\_\allowbreak of\_\allowbreak lam\_\allowbreak pos}} is the literal formula, under $\lambda_i>0$.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item **Extra hypothesis "$\gamma_i>0$ or $\lambda_i>0$"** in {\footnotesize\texttt{theorem1}}, {\footnotesize\texttt{proposition1}}, {\footnotesize\texttt{eq22}} and {\footnotesize\texttt{proposition2}}. It is genuinely needed in general: {\footnotesize\texttt{theorem1\_\allowbreak fails}} shows this for uniqueness. That counterexample is the degenerate one, where both payoffs are identically $0$. It shows the hypothesis cannot simply be dropped, not that it is necessary in each instance (e.g. $b=0$ gives uniqueness anyway).
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{got}}.}
-  \item It is defined for {\footnotesize\texttt{row}} only.
-  \item If the denominator is $0$ then {\footnotesize\texttt{got}} $=0$, and if it is negative the sign flips. {\footnotesize\texttt{got\_\allowbreak nonneg}} avoids both by assuming the denominator is positive, and assumes the uniform allocation of {\footnotesize\texttt{row}} is feasible.
-  \item Feasibility of the rival's uniform allocation is neither required nor mentioned, so {\footnotesize\texttt{got}} may be measured against an infeasible rival action.
-  \item The hypothesis {\footnotesize\texttt{Nonempty V}} is redundant (positive utility implies it).
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \begin{itemize}[leftmargin=1.3em,itemsep=2pt,topsep=2pt]
+    \item It is defined for {\footnotesize\texttt{row}} only.
+    \item If the denominator is $0$ then {\footnotesize\texttt{got}} $=0$, and if it is negative the sign flips. {\footnotesize\texttt{got\_\allowbreak nonneg}} avoids both by assuming the denominator is positive, and assumes the uniform allocation of {\footnotesize\texttt{row}} is feasible.
+    \item Feasibility of the rival's uniform allocation is neither required nor mentioned, so {\footnotesize\texttt{got}} may be measured against an infeasible rival action.
+    \item The hypothesis {\footnotesize\texttt{Nonempty V}} is redundant (positive utility implies it).
+  \end{itemize}
   \item \textbf{{\footnotesize\texttt{eq29}} is implicit and conditional.} $W_1,W_2$ depend on $a$, hence on $\mu$, so it is an identity satisfied by $\mu$, not a way to compute it. A binding budget is assumed, as is $W_2\ne\emptyset$. It does not mention best responses or equilibria, and does not assert $\mu\ge0$. The hypothesis $\mu+\lambda_i>0$ is redundant given $W_2\neq\emptyset$. The denominator is positive under the hypotheses, so $x/0$ plays no role.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{eq14}}, {\footnotesize\texttt{eq15}}, {\footnotesize\texttt{eq20}} are scalar, per-node statements}, not derivatives of $U_i$. The link for first derivatives is a separate theorem, {\footnotesize\texttt{hasGradientAt\_\allowbreak ownPayoff}}, at feasible points. Nothing states the second-order version: vanishing cross-node second derivatives, the Hessian, or the sign of either expression.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item **{\footnotesize\texttt{eq5}} covers finite $c$ only.** The case $a'/a\to\infty$ (limit $0$) is not included. $c\ge0$ is automatic. \textbf{{\footnotesize\texttt{eq4}}} is just continuity of $\phi$ at $(0,0)$, and is stronger than a one-sided limit.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{{\footnotesize\texttt{bestResponse}} is an arbitrary choice.} It is a true best response for $z\ge0$, and unique if $\gamma_i>0$ or $\lambda_i>0$, which {\footnotesize\texttt{eq22}} assumes. For other $z$ it may be the default $0$. No stated theorem uses it there.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{Degenerate cases allowed.} $V=\emptyset$ or $b_i=0$ gives one-point action sets. {\footnotesize\texttt{lemma1\_\allowbreak strict}}, {\footnotesize\texttt{lemma2}} and uniqueness are then trivial. This is harmless.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item \textbf{Weight on {\footnotesize\texttt{lemma2}}.} It needs both $\gamma_i>0$, so it does not cover all cases of {\footnotesize\texttt{theorem1}}; the file treats $\gamma_i=0<\lambda_i$ separately. The property is strict, with no strong-monotonicity constant. The gradient is a true one at feasible points (denominators are $\ge1$), so the default value $0$ is not used.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item **{\footnotesize\texttt{alpha\_\allowbreak pos\_\allowbreak iff}} is about $\alpha$, not about spend.** To conclude $a_n>0$ one also needs $a=f(\mu,z)$ and $b_i>0$; this is not stated.
-\end{itemize}
-
-\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
   \item **Assumption $b_i\le B_i$** is used only to get $B_i\ge0$. Initial opinions exactly $0$ or $1$ are excluded.
-\end{itemize}
-
+\end{enumerate}
 \textbf{No concerns} for: {\footnotesize\texttt{phi\_\allowbreak symm}} (its hypothesis is necessary, since both $\phi$ terms are $0$ otherwise), {\footnotesize\texttt{lemma1}}, {\footnotesize\texttt{theorem1\_\allowbreak exists}}, {\footnotesize\texttt{isNashEquilibrium\_\allowbreak iff}}, {\footnotesize\texttt{normalized\_\allowbreak payoff\_\allowbreak add}} (it holds even at zero denominators because $U_{\rm col}$ is defined through $1-\phi_n$), {\footnotesize\texttt{uba\_\allowbreak mem\_\allowbreak iff}}, {\footnotesize\texttt{aip\_\allowbreak pos}}, {\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}}, {\footnotesize\texttt{exampleProfile\_\allowbreak isNashEquilibrium}} and {\footnotesize\texttt{example\_\allowbreak unique}}. In the example neither the caps nor the budgets bind, so it does not illustrate $\mu>0$. The square roots in {\footnotesize\texttt{alpha}} and {\footnotesize\texttt{sortingIndex}} never have negative arguments when $z\ge0$ and $\mu+\lambda_i>0$ (resp. $z\geq 0$).
 
 

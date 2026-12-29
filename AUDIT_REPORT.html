@@ -190,8 +190,14 @@
     .modal-chip:hover { border-color: var(--accent); color: var(--accent) }
     .modal-foot { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line) }
 
-    .audit-prose { border: 1px solid var(--line); border-radius: 9px; padding: 18px 22px; background: var(--surface) }
+    .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
+    .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .audit-details > summary:hover { color: var(--accent) }
+    .audit-prose { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface) }
     .audit-prose h2, .audit-prose h3, .audit-prose h4 { color: var(--plum); border: 0; padding: 0; margin-top: 18px }
+    .audit-prose ol, .audit-prose ul { padding-left: 1.45em }
+    .audit-prose li { margin-bottom: 6px }
+    .audit-prose li > ul { margin-top: 5px }
     .math-block { overflow-x: auto; margin: 10px 0 }
 
     @media (max-width: 860px) {
@@ -691,31 +697,43 @@
     </section>
 
     <section id="blind-audit">
-      <h2>Blind LaTeX Audit</h2>
-      <p class="protocol-note"><strong>Audit protocol:</strong> Generated from <code>MarketingDuopoly.lean</code> alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer.</p>
-      <div class="audit-prose"><h2>Blind audit of the Lean file</h2>
+      <h2>Blind LaTeX Audit (Technical Appendix)</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> Generated from <code>MarketingDuopoly.lean</code> alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer. Because the blind auditor inspects only the <code>.lean</code> source without the paper, internal Lean declaration names may appear inside this technical appendix.</p>
+      <details class="audit-details">
+        <summary>
+          <span>Expand full Blind LaTeX Audit ▾</span>
+          <span class="pill pill-library">Independent code-to-math check</span>
+        </summary>
+        <div class="audit-prose"><h2>Blind audit of the Lean file</h2>
 <p>Reconstructed from the comment-free code and the library definitions only. The source paper was not consulted, and proofs were not checked.</p>
 <h3>1. The model</h3>
 <p><strong>Conventions.</strong> $V$ is a finite type (possibly empty) of nodes and $N=|V|$. The firms are <code>row</code> and <code>col</code>. $\bar\imath=$ <code>rival i</code> is the other firm. Vectors live in <code>EuclideanSpace ℝ V</code>. In Lean $x/0=0$ and $\sqrt{y}=0$ for $y&lt;0$.</p>
 <h4>Network (<code>Network V</code>)</h4>
 <ul>
-<li>Data: $w\in\mathbb R^{V\times V}$ with $w_{mn}\ge 0$, and a horizon $T&gt;0$. <strong>Nothing is assumed about the diagonal</strong>, symmetry or connectivity.</li>
-<li><code>laplacian</code>:</li>
+<li>Data: $w\in\mathbb R^{V\times V}$ with $w_{mn}\ge 0$, and a horizon $T&gt;0$. <strong>Nothing is assumed about the diagonal</strong>, symmetry or connectivity.
+</li>
+<li><code>laplacian</code>:
+</li>
 </ul>
 <p>$$L_{mn}=\begin{cases}\sum_{k} w_{mk} &amp; m=n\\ -w_{mn} &amp; m\ne n.\end{cases}$$</p>
 <p> The diagonal sum includes $k=m$, so $\sum_n L_{mn}=w_{mm}$, which is $0$ only if there is no self-weight.</p>
 <ul>
-<li><code>aip</code>: $v^\top=\mathbf 1^\top e^{-TL}$, i.e. $v_n=\sum_m (e^{-TL})_{mn}$ (column sums).</li>
+<li><code>aip</code>: $v^\top=\mathbf 1^\top e^{-TL}$, i.e. $v_n=\sum_m (e^{-TL})_{mn}$ (column sums).
+</li>
 </ul>
 <h4>Response function</h4>
 <p><code>phi</code>: $\displaystyle \phi(x,a,a&#39;)=\frac{x+a}{1+a+a&#39;}$ for all real arguments ($0$ if the denominator vanishes).</p>
 <p>(<code>phi_mem_Ioo</code>: $x\in(0,1)$, $a,a&#39;\ge0\Rightarrow\phi\in(0,1)$.)</p>
 <h4>Campaign (<code>Campaign V</code>)</h4>
 <ul>
-<li>$\rho_n&gt;0$; $x_{0,n}\in(0,1)$ for every $n$.</li>
-<li>For each firm $i$: $\gamma_i\ge0$, $\lambda_i\ge0$, $b_i\ge0$, $B_i\ge b_i$ (hence $B_i\ge 0$).</li>
-<li>$\rho$ is a <strong>free positive vector</strong>. The structure contains no network, and nothing requires $\rho=$ <code>aip</code>.</li>
-<li><code>opinion</code>: $x_{\rm row,n}=x_{0,n}$, $x_{\rm col,n}=1-x_{0,n}$, so $x_{i,n}+x_{\bar\imath,n}=1$ and both are $&gt;0$.</li>
+<li>$\rho_n&gt;0$; $x_{0,n}\in(0,1)$ for every $n$.
+</li>
+<li>For each firm $i$: $\gamma_i\ge0$, $\lambda_i\ge0$, $b_i\ge0$, $B_i\ge b_i$ (hence $B_i\ge 0$).
+</li>
+<li>$\rho$ is a <strong>free positive vector</strong>. The structure contains no network, and nothing requires $\rho=$ <code>aip</code>.
+</li>
+<li><code>opinion</code>: $x_{\rm row,n}=x_{0,n}$, $x_{\rm col,n}=1-x_{0,n}$, so $x_{i,n}+x_{\bar\imath,n}=1$ and both are $&gt;0$.
+</li>
 </ul>
 <p><strong>Actions.</strong> $\displaystyle A_i=\{a\in\mathbb R^V: 0\le a_n\le b_i\ \forall n,\ \sum_n a_n\le B_i\}$ (nonempty, convex, compact).</p>
 <p><strong>Payoffs</strong> (<code>game</code>). With $\phi_n=\phi(x_{0,n},a_{{\rm row},n},a_{{\rm col},n})$ (<code>postOpinion</code>),</p>
@@ -739,114 +757,135 @@
 <h3>2. Statements</h3>
 <p>Unless stated otherwise, $C$ is an arbitrary campaign on an arbitrary finite $V$.</p>
 <ul>
-<li><strong><code>eq4</code></strong>. For all $x\in\mathbb R$: $\phi(x,a,a&#39;)\to x$ as $(a,a&#39;)\to(0,0)$ in $\mathbb R^2$.</li>
-<li><strong><code>eq5</code></strong>. Along any nontrivial filter, if $a\to+\infty$, $a&#39;\to+\infty$, $a&#39;/a\to c\in\mathbb R$, then $\phi(x,a,a&#39;)\to\frac1{1+c}$, for every $x\in\mathbb R$.</li>
-<li><strong><code>phi_symm</code></strong>. If $1+a+a&#39;\ne0$: $\phi(x,a,a&#39;)=1-\phi(1-x,a&#39;,a)$.</li>
-<li><strong><code>eq14</code></strong>. If $1+t+z\neq0$: $\frac{d}{ds}\big[\gamma_i\rho_n\phi(x_{i,n},s,z)-\lambda_is\big]_{s=t}=M_{i,n}(z,t)$.</li>
-<li><strong><code>eq15</code></strong>. If $1+t+z\ne0$: $\displaystyle\partial_tM_{i,n}(z,t)=-\frac{2\gamma_i\rho_n(1-x_{i,n}+z)}{(1+t+z)^3}$.</li>
-<li><strong><code>eq20</code></strong>. If $1+t+z\ne0$: $\displaystyle\partial_zM_{i,n}(z,t)=\gamma_i\rho_n\frac{-1-z+2x_{i,n}+t}{(1+t+z)^3}$.</li>
-<li><strong><code>lemma1</code></strong>. If $x_j\in A_j$ for both $j$, then for each $i$, $a\mapsto U_i(a,x_{\bar\imath})$ is concave on $A_i$.</li>
-<li><strong><code>lemma1_strict</code></strong>. Same, with $\gamma_i&gt;0$: strictly concave on $A_i$.</li>
-<li><strong><code>lemma2</code></strong>. If $\gamma_i&gt;0$ for both firms, the game is diagonally strictly concave with $r_i=1/\gamma_i$.</li>
-<li><strong><code>theorem1_exists</code></strong>. A pure Nash equilibrium exists (no extra hypothesis).</li>
-<li><strong><code>theorem1</code></strong>. If for each $i$, $\gamma_i&gt;0$ or $\lambda_i&gt;0$, there is exactly one pure Nash equilibrium.</li>
-<li><strong><code>isNashEquilibrium_iff</code></strong>. For a feasible profile $\sigma$: $\sigma$ is Nash $\iff$ for each $i$, $\sigma_i$ is a best response (for $u_i$) to $\sigma_{\bar\imath}$.</li>
-<li><strong><code>proposition1</code></strong>. If ($\gamma_i&gt;0$ or $\lambda_i&gt;0$) and $z\ge0$ componentwise, then for any $a\in\mathbb R^V$, $a$ is a best response to $z$ $\iff$</li>
+<li><strong><code>eq4</code></strong>. For all $x\in\mathbb R$: $\phi(x,a,a&#39;)\to x$ as $(a,a&#39;)\to(0,0)$ in $\mathbb R^2$.
+</li>
+<li><strong><code>eq5</code></strong>. Along any nontrivial filter, if $a\to+\infty$, $a&#39;\to+\infty$, $a&#39;/a\to c\in\mathbb R$, then $\phi(x,a,a&#39;)\to\frac1{1+c}$, for every $x\in\mathbb R$.
+</li>
+<li><strong><code>phi_symm</code></strong>. If $1+a+a&#39;\ne0$: $\phi(x,a,a&#39;)=1-\phi(1-x,a&#39;,a)$.
+</li>
+<li><strong><code>eq14</code></strong>. If $1+t+z\neq0$: $\frac{d}{ds}\big[\gamma_i\rho_n\phi(x_{i,n},s,z)-\lambda_is\big]_{s=t}=M_{i,n}(z,t)$.
+</li>
+<li><strong><code>eq15</code></strong>. If $1+t+z\ne0$: $\displaystyle\partial_tM_{i,n}(z,t)=-\frac{2\gamma_i\rho_n(1-x_{i,n}+z)}{(1+t+z)^3}$.
+</li>
+<li><strong><code>eq20</code></strong>. If $1+t+z\ne0$: $\displaystyle\partial_zM_{i,n}(z,t)=\gamma_i\rho_n\frac{-1-z+2x_{i,n}+t}{(1+t+z)^3}$.
+</li>
+<li><strong><code>lemma1</code></strong>. If $x_j\in A_j$ for both $j$, then for each $i$, $a\mapsto U_i(a,x_{\bar\imath})$ is concave on $A_i$.
+</li>
+<li><strong><code>lemma1_strict</code></strong>. Same, with $\gamma_i&gt;0$: strictly concave on $A_i$.
+</li>
+<li><strong><code>lemma2</code></strong>. If $\gamma_i&gt;0$ for both firms, the game is diagonally strictly concave with $r_i=1/\gamma_i$.
+</li>
+<li><strong><code>theorem1_exists</code></strong>. A pure Nash equilibrium exists (no extra hypothesis).
+</li>
+<li><strong><code>theorem1</code></strong>. If for each $i$, $\gamma_i&gt;0$ or $\lambda_i&gt;0$, there is exactly one pure Nash equilibrium.
+</li>
+<li><strong><code>isNashEquilibrium_iff</code></strong>. For a feasible profile $\sigma$: $\sigma$ is Nash $\iff$ for each $i$, $\sigma_i$ is a best response (for $u_i$) to $\sigma_{\bar\imath}$.
+</li>
+<li><strong><code>proposition1</code></strong>. If ($\gamma_i&gt;0$ or $\lambda_i&gt;0$) and $z\ge0$ componentwise, then for any $a\in\mathbb R^V$, $a$ is a best response to $z$ $\iff$
+</li>
 </ul>
 <p>$$\exists\mu\ge0:\ a_n=f_{i,n}(\mu,z)\ \forall n,\quad \sum_na_n\le B_i,\quad \mu\Big(\sum_na_n-B_i\Big)=0.$$</p>
 <ul>
-<li><strong><code>proposition1_of_lam_pos</code></strong>. If $\lambda_i&gt;0$ and $z\ge0$: $\exists\mu\ge0$ with</li>
+<li><strong><code>proposition1_of_lam_pos</code></strong>. If $\lambda_i&gt;0$ and $z\ge0$: $\exists\mu\ge0$ with
+</li>
 </ul>
 <p>$$\beta_{i,n}(z)=\min\Big\{b_i,\max\Big\{0,\sqrt{\tfrac{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}{\mu+\lambda_i}}-1-z_n\Big\}\Big\}\ \forall n,$$</p>
 <p> $\sum_n\beta_{i,n}(z)\le B_i$ and $\mu(\sum_n\beta_{i,n}(z)-B_i)=0$.</p>
 <ul>
-<li><strong><code>eq22</code></strong>. If for each $i$, $\gamma_i&gt;0$ or $\lambda_i&gt;0$, then for a feasible profile: $\sigma$ is Nash $\iff\beta_i(\sigma_{\bar\imath})-\sigma_i=0$ for both $i$.</li>
-<li><strong><code>eq29</code></strong>. Let $\mu+\lambda_i&gt;0$, $a_n=f_{i,n}(\mu,z)$ for all $n$, $\sum_na_n=B_i$, $\gamma_i&gt;0$, $z\ge0$, $W_1=\{n:a_n=b_i\}$, $W_2=\{n:0&lt;a_n&lt;b_i\}$ and $W_2\neq\emptyset$. Then</li>
+<li><strong><code>eq22</code></strong>. If for each $i$, $\gamma_i&gt;0$ or $\lambda_i&gt;0$, then for a feasible profile: $\sigma$ is Nash $\iff\beta_i(\sigma_{\bar\imath})-\sigma_i=0$ for both $i$.
+</li>
+<li><strong><code>eq29</code></strong>. Let $\mu+\lambda_i&gt;0$, $a_n=f_{i,n}(\mu,z)$ for all $n$, $\sum_na_n=B_i$, $\gamma_i&gt;0$, $z\ge0$, $W_1=\{n:a_n=b_i\}$, $W_2=\{n:0&lt;a_n&lt;b_i\}$ and $W_2\neq\emptyset$. Then
+</li>
 </ul>
 <p>$$\mu=\left(\frac{\sum_{n\in W_2}\sqrt{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}}{B_i-b_i|W_1|+|W_2|+\sum_{n\in W_2}z_n}\right)^2-\lambda_i.$$</p>
 <ul>
-<li><strong><code>proposition2</code></strong>. Let each $i$ have $\gamma_i&gt;0$ or $\lambda_i&gt;0$, and let $\sigma$ be Nash. Then there is $\mu:\text{Firm}\to\mathbb R$ such that</li>
-<li>$\mu_i\ge0$ and $\mu_i(\sum_n\sigma_{i,n}-B_i)=0$;</li>
-<li>$\sigma_{i,n}=f_{i,n}(\mu_i,\sigma_{\bar\imath})$ for all $i,n$;</li>
-<li>for each $n$, one of: some firm has $\sigma_{i,n}=0$; or some firm has $\sigma_{i,n}=b_i$; or for <strong>both</strong> $i$: $0&lt;\sigma_{i,n}&lt;b_i$, $\lambda_i+\mu_i&gt;0$, $k_i&gt;0$ and</li>
+<li><strong><code>proposition2</code></strong>. Let each $i$ have $\gamma_i&gt;0$ or $\lambda_i&gt;0$, and let $\sigma$ be Nash. Then there is $\mu:\text{Firm}\to\mathbb R$ such that
+</li>
 </ul>
+<p> 1. $\mu_i\ge0$ and $\mu_i(\sum_n\sigma_{i,n}-B_i)=0$;</p>
+<p> 2. $\sigma_{i,n}=f_{i,n}(\mu_i,\sigma_{\bar\imath})$ for all $i,n$;</p>
+<p> 3. for each $n$, one of: some firm has $\sigma_{i,n}=0$; or some firm has $\sigma_{i,n}=b_i$; or for <strong>both</strong> $i$: $0&lt;\sigma_{i,n}&lt;b_i$, $\lambda_i+\mu_i&gt;0$, $k_i&gt;0$ and</p>
 <p>$$\sigma_{i,n}=\Big(\frac{k_i}{k_i+k_{\bar\imath}}\Big)^2k_{\bar\imath}\,\rho_n-x_{i,n}.$$</p>
 <ul>
-<li><strong><code>proposition2_compare</code></strong>. Same hypotheses, $i$ fixed: $\exists s&gt;0$ such that for all $m,n$ at which both firms are strictly interior, $\sigma_{i,m}-\sigma_{i,n}=s(\rho_m-\rho_n)-(x_{i,m}-x_{i,n})$.</li>
-<li><strong><code>normalized_payoff_add</code></strong>. If both $\gamma_i&gt;0$, for every $x$ (feasible or not):</li>
+<li><strong><code>proposition2_compare</code></strong>. Same hypotheses, $i$ fixed: $\exists s&gt;0$ such that for all $m,n$ at which both firms are strictly interior, $\sigma_{i,m}-\sigma_{i,n}=s(\rho_m-\rho_n)-(x_{i,m}-x_{i,n})$.
+</li>
+<li><strong><code>normalized_payoff_add</code></strong>. If both $\gamma_i&gt;0$, for every $x$ (feasible or not):
+</li>
 </ul>
 <p>$$\frac{U_{\rm row}}{\gamma_{\rm row}}+\frac{U_{\rm col}}{\gamma_{\rm col}}=\sum_n\rho_n-\frac{\lambda_{\rm row}}{\gamma_{\rm row}}\sum_nx_{{\rm row},n}-\frac{\lambda_{\rm col}}{\gamma_{\rm col}}\sum_nx_{{\rm col},n}.$$</p>
 <ul>
-<li><strong><code>uba_mem_iff</code></strong>. If $V\ne\emptyset$: $\bar a_i\in A_i\iff B_i/N\le b_i$.</li>
-<li><strong><code>got_nonneg</code></strong>. If $V\neq\emptyset$, $B_{\rm row}/N\le b_{\rm row}$ and $u_{\rm row}(\bar a_{\rm row},\bar a_{\rm col})&gt;0$, then $\mathrm{got}\ge0$.</li>
-<li><strong><code>aip_pos</code></strong>. For every network and $n$: $v_n&gt;0$.</li>
-<li><strong><code>sum_opinion_eq</code></strong>. If $x:\mathbb R\to\mathbb R^V$ is continuous on $[0,T]$ and $\dot x=-Lx$ on $(0,T)$, then $\sum_nx_n(T)=v^\top x(0)$.</li>
-<li><strong><code>sum_aip</code></strong>. If $w_{nn}=0$ for all $n$: $\sum_nv_n=N$.</li>
-<li><strong><code>aip_eq_one</code></strong>. If $\mathbf 1^\top L=0$: $v_n=1$ for all $n$.</li>
-<li><strong><code>alpha_pos_iff</code></strong>. If $\mu+\lambda_i&gt;0$, $\gamma_i&gt;0$, $z_n\ge0$: $\alpha_{i,n}(\mu,z)&gt;0\iff s_{i,n}(z)&lt;1/\sqrt{\mu+\lambda_i}$.</li>
-<li><strong><code>sorting_remark_fails</code></strong>. There exist a two-node campaign, $z\in A_{\rm col}$ and a best response $a$ of <code>row</code> to $z$ with $s_{{\rm row},0}(z)&lt;s_{{\rm row},1}(z)$ but $a_0&lt;a_1$. Witness: $\rho=(8,512/19)$, $x_0\equiv\frac12$, $\gamma=\lambda=1$, $b=10$, $B=100$, $z=(0,9)$, $a=(1,6)$, indices $0.5&lt;0.625$.</li>
-<li><strong><code>theorem1_fails</code></strong>. There is a one-node campaign without a unique Nash equilibrium. Witness: $\gamma=\lambda=0$ for both firms.</li>
-<li><strong><code>exampleProfile_isNashEquilibrium</code></strong>. Two nodes, $w_{01}=w_{10}=1$, zero diagonal, $T=1$, $\rho=$ <code>aip</code> $=(1,1)$, $x_0\equiv\frac12$, $\gamma=1$, $\lambda=\frac1{10}$, $b=3$, $B=10$: both firms spending $2$ at each node is Nash.</li>
-<li><strong><code>example_unique</code></strong>. Every Nash equilibrium of that example equals that profile.</li>
+<li><strong><code>uba_mem_iff</code></strong>. If $V\ne\emptyset$: $\bar a_i\in A_i\iff B_i/N\le b_i$.
+</li>
+<li><strong><code>got_nonneg</code></strong>. If $V\neq\emptyset$, $B_{\rm row}/N\le b_{\rm row}$ and $u_{\rm row}(\bar a_{\rm row},\bar a_{\rm col})&gt;0$, then $\mathrm{got}\ge0$.
+</li>
+<li><strong><code>aip_pos</code></strong>. For every network and $n$: $v_n&gt;0$.
+</li>
+<li><strong><code>sum_opinion_eq</code></strong>. If $x:\mathbb R\to\mathbb R^V$ is continuous on $[0,T]$ and $\dot x=-Lx$ on $(0,T)$, then $\sum_nx_n(T)=v^\top x(0)$.
+</li>
+<li><strong><code>sum_aip</code></strong>. If $w_{nn}=0$ for all $n$: $\sum_nv_n=N$.
+</li>
+<li><strong><code>aip_eq_one</code></strong>. If $\mathbf 1^\top L=0$: $v_n=1$ for all $n$.
+</li>
+<li><strong><code>alpha_pos_iff</code></strong>. If $\mu+\lambda_i&gt;0$, $\gamma_i&gt;0$, $z_n\ge0$: $\alpha_{i,n}(\mu,z)&gt;0\iff s_{i,n}(z)&lt;1/\sqrt{\mu+\lambda_i}$.
+</li>
+<li><strong><code>sorting_remark_fails</code></strong>. There exist a two-node campaign, $z\in A_{\rm col}$ and a best response $a$ of <code>row</code> to $z$ with $s_{{\rm row},0}(z)&lt;s_{{\rm row},1}(z)$ but $a_0&lt;a_1$. Witness: $\rho=(8,512/19)$, $x_0\equiv\frac12$, $\gamma=\lambda=1$, $b=10$, $B=100$, $z=(0,9)$, $a=(1,6)$, indices $0.5&lt;0.625$.
+</li>
+<li><strong><code>theorem1_fails</code></strong>. There is a one-node campaign without a unique Nash equilibrium. Witness: $\gamma=\lambda=0$ for both firms.
+</li>
+<li><strong><code>exampleProfile_isNashEquilibrium</code></strong>. Two nodes, $w_{01}=w_{10}=1$, zero diagonal, $T=1$, $\rho=$ <code>aip</code> $=(1,1)$, $x_0\equiv\frac12$, $\gamma=1$, $\lambda=\frac1{10}$, $b=3$, $B=10$: both firms spending $2$ at each node is Nash.
+</li>
+<li><strong><code>example_unique</code></strong>. Every Nash equilibrium of that example equals that profile.
+</li>
 </ul>
 <h3>3. Suspicions</h3>
 <p><strong>Overall.</strong> I found no unsatisfiable hypothesis and no vacuous theorem. The example campaign satisfies the hypotheses of the main results, with an interior equilibrium. The points below are gaps in strength or scope, most serious first.</p>
+<ol>
+<li><strong><code>sorting_remark_fails</code> is narrower than its name.</strong>
 <ul>
-<li><strong><code>sorting_remark_fails</code> is narrower than its name.</strong></li>
 <li>$z=(0,9)$ is only a <em>feasible</em> rival action. The pair is not claimed to be an equilibrium, so the theorem does not refute an ordering claim restricted to equilibria.</li>
 <li>Its $\rho$ sums to about $34.9$. By <code>sum_aip</code>, a two-node network without self-weights has $\sum v_n=2$, and self-weights can only lower this. So <strong>this $\rho$ is not the <code>aip</code> of any two-node network</strong>. This looks repairable, since only the products $\gamma_i\rho_n$ enter $s$, $M$ and $f$: rescale $\rho$ down and $\gamma$ up. The file does not do so.</li>
 <li>It refutes &quot;smaller index $\Rightarrow$ at least as much spend&quot;. It does not refute &quot;smaller index $\Rightarrow$ funded first&quot;: <code>alpha_pos_iff</code> in fact supports that, and both nodes are funded in the witness. Which claim the source makes must be checked.</li>
 </ul>
+</li>
+<li><strong>The network and the game are not connected by any theorem.</strong> <code>Campaign</code> takes any $\rho&gt;0$. Only <code>exampleCampaign</code> sets $\rho=$ <code>aip</code>. No theorem says that $\sum_n\rho_n\phi_n$ is the total opinion at time $T$ when the dynamics start from the post-campaign opinions. This follows from <code>sum_opinion_eq</code> with $x(0)=$ <code>postOpinion</code>, but is not stated. The game results are more general as a result, so this is a presentation gap, not an error.
+</li>
+<li><strong>Self-weights.</strong> $L_{nn}$ includes $w_{nn}$, so with self-weights $L\mathbf 1\ne0$, constants are not preserved and $L$ is not a Laplacian in the usual sense. <code>sum_aip</code> correctly assumes a zero diagonal. <code>aip_pos</code> and <code>sum_opinion_eq</code> hold regardless. In <code>aip_eq_one</code> the hypothesis $\mathbf 1^\top L=0$ already forces a zero diagonal (sum it over the columns), so it means exactly &quot;weight-balanced, no self-weights&quot;.
+</li>
+<li><strong><code>proposition2_compare</code> hides the slope.</strong> It gives only <em>some</em> $s&gt;0$, not $s=(k_i/(k_i+k_{\bar\imath}))^2k_{\bar\imath}$, even though the proof uses that value. If no node is interior for both firms it is vacuous ($s=1$ is used); with only one, it is trivial.
+</li>
+<li><strong><code>proposition2</code> says little at boundary nodes.</strong> If <em>either</em> firm is at $0$ or at its cap at node $n$, part 3 gives no closed form, not even for the other firm; only the implicit formula in part 2 remains. The cases are not claimed to be exclusive. $\mu$ is existential, with no uniqueness.
+</li>
+<li><strong>The case $\mu+\lambda_i=0$ is patched by hand.</strong> <code>allocation</code> returns $b_i$ there. Without the patch, Lean&#39;s $x/0=0$ would give $\alpha=-1-z_n$ and allocation $0$, which is wrong. The patch is the right limit when $\gamma_i&gt;0$. If the source states the formula without this case, <code>proposition1</code> is a corrected version; <code>proposition1_of_lam_pos</code> is the literal formula, under $\lambda_i&gt;0$.
+</li>
+<li><strong>Extra hypothesis &quot;$\gamma_i&gt;0$ or $\lambda_i&gt;0$&quot;</strong> in <code>theorem1</code>, <code>proposition1</code>, <code>eq22</code> and <code>proposition2</code>. It is genuinely needed in general: <code>theorem1_fails</code> shows this for uniqueness. That counterexample is the degenerate one, where both payoffs are identically $0$. It shows the hypothesis cannot simply be dropped, not that it is necessary in each instance (e.g. $b=0$ gives uniqueness anyway).
+</li>
+<li><strong><code>got</code>.</strong>
 <ul>
-<li><strong>The network and the game are not connected by any theorem.</strong> <code>Campaign</code> takes any $\rho&gt;0$. Only <code>exampleCampaign</code> sets $\rho=$ <code>aip</code>. No theorem says that $\sum_n\rho_n\phi_n$ is the total opinion at time $T$ when the dynamics start from the post-campaign opinions. This follows from <code>sum_opinion_eq</code> with $x(0)=$ <code>postOpinion</code>, but is not stated. The game results are more general as a result, so this is a presentation gap, not an error.</li>
-</ul>
-<ul>
-<li><strong>Self-weights.</strong> $L_{nn}$ includes $w_{nn}$, so with self-weights $L\mathbf 1\ne0$, constants are not preserved and $L$ is not a Laplacian in the usual sense. <code>sum_aip</code> correctly assumes a zero diagonal. <code>aip_pos</code> and <code>sum_opinion_eq</code> hold regardless. In <code>aip_eq_one</code> the hypothesis $\mathbf 1^\top L=0$ already forces a zero diagonal (sum it over the columns), so it means exactly &quot;weight-balanced, no self-weights&quot;.</li>
-</ul>
-<ul>
-<li><strong><code>proposition2_compare</code> hides the slope.</strong> It gives only <em>some</em> $s&gt;0$, not $s=(k_i/(k_i+k_{\bar\imath}))^2k_{\bar\imath}$, even though the proof uses that value. If no node is interior for both firms it is vacuous ($s=1$ is used); with only one, it is trivial.</li>
-</ul>
-<ul>
-<li><strong><code>proposition2</code> says little at boundary nodes.</strong> If <em>either</em> firm is at $0$ or at its cap at node $n$, part 3 gives no closed form, not even for the other firm; only the implicit formula in part 2 remains. The cases are not claimed to be exclusive. $\mu$ is existential, with no uniqueness.</li>
-</ul>
-<ul>
-<li><strong>The case $\mu+\lambda_i=0$ is patched by hand.</strong> <code>allocation</code> returns $b_i$ there. Without the patch, Lean&#39;s $x/0=0$ would give $\alpha=-1-z_n$ and allocation $0$, which is wrong. The patch is the right limit when $\gamma_i&gt;0$. If the source states the formula without this case, <code>proposition1</code> is a corrected version; <code>proposition1_of_lam_pos</code> is the literal formula, under $\lambda_i&gt;0$.</li>
-</ul>
-<ul>
-<li><strong>Extra hypothesis &quot;$\gamma_i&gt;0$ or $\lambda_i&gt;0$&quot;</strong> in <code>theorem1</code>, <code>proposition1</code>, <code>eq22</code> and <code>proposition2</code>. It is genuinely needed in general: <code>theorem1_fails</code> shows this for uniqueness. That counterexample is the degenerate one, where both payoffs are identically $0$. It shows the hypothesis cannot simply be dropped, not that it is necessary in each instance (e.g. $b=0$ gives uniqueness anyway).</li>
-</ul>
-<ul>
-<li><strong><code>got</code>.</strong></li>
 <li>It is defined for <code>row</code> only.</li>
 <li>If the denominator is $0$ then <code>got</code> $=0$, and if it is negative the sign flips. <code>got_nonneg</code> avoids both by assuming the denominator is positive, and assumes the uniform allocation of <code>row</code> is feasible.</li>
 <li>Feasibility of the rival&#39;s uniform allocation is neither required nor mentioned, so <code>got</code> may be measured against an infeasible rival action.</li>
 <li>The hypothesis <code>Nonempty V</code> is redundant (positive utility implies it).</li>
 </ul>
-<ul>
-<li><strong><code>eq29</code> is implicit and conditional.</strong> $W_1,W_2$ depend on $a$, hence on $\mu$, so it is an identity satisfied by $\mu$, not a way to compute it. A binding budget is assumed, as is $W_2\ne\emptyset$. It does not mention best responses or equilibria, and does not assert $\mu\ge0$. The hypothesis $\mu+\lambda_i&gt;0$ is redundant given $W_2\neq\emptyset$. The denominator is positive under the hypotheses, so $x/0$ plays no role.</li>
-</ul>
-<ul>
-<li><strong><code>eq14</code>, <code>eq15</code>, <code>eq20</code> are scalar, per-node statements</strong>, not derivatives of $U_i$. The link for first derivatives is a separate theorem, <code>hasGradientAt_ownPayoff</code>, at feasible points. Nothing states the second-order version: vanishing cross-node second derivatives, the Hessian, or the sign of either expression.</li>
-</ul>
-<ul>
-<li><strong><code>eq5</code> covers finite $c$ only.</strong> The case $a&#39;/a\to\infty$ (limit $0$) is not included. $c\ge0$ is automatic. <strong><code>eq4</code></strong> is just continuity of $\phi$ at $(0,0)$, and is stronger than a one-sided limit.</li>
-</ul>
-<ul>
-<li><strong><code>bestResponse</code> is an arbitrary choice.</strong> It is a true best response for $z\ge0$, and unique if $\gamma_i&gt;0$ or $\lambda_i&gt;0$, which <code>eq22</code> assumes. For other $z$ it may be the default $0$. No stated theorem uses it there.</li>
-</ul>
-<ul>
-<li><strong>Degenerate cases allowed.</strong> $V=\emptyset$ or $b_i=0$ gives one-point action sets. <code>lemma1_strict</code>, <code>lemma2</code> and uniqueness are then trivial. This is harmless.</li>
-</ul>
-<ul>
-<li><strong>Weight on <code>lemma2</code>.</strong> It needs both $\gamma_i&gt;0$, so it does not cover all cases of <code>theorem1</code>; the file treats $\gamma_i=0&lt;\lambda_i$ separately. The property is strict, with no strong-monotonicity constant. The gradient is a true one at feasible points (denominators are $\ge1$), so the default value $0$ is not used.</li>
-</ul>
-<ul>
-<li><strong><code>alpha_pos_iff</code> is about $\alpha$, not about spend.</strong> To conclude $a_n&gt;0$ one also needs $a=f(\mu,z)$ and $b_i&gt;0$; this is not stated.</li>
-</ul>
-<ul>
-<li><strong>Assumption $b_i\le B_i$</strong> is used only to get $B_i\ge0$. Initial opinions exactly $0$ or $1$ are excluded.</li>
-</ul>
+</li>
+<li><strong><code>eq29</code> is implicit and conditional.</strong> $W_1,W_2$ depend on $a$, hence on $\mu$, so it is an identity satisfied by $\mu$, not a way to compute it. A binding budget is assumed, as is $W_2\ne\emptyset$. It does not mention best responses or equilibria, and does not assert $\mu\ge0$. The hypothesis $\mu+\lambda_i&gt;0$ is redundant given $W_2\neq\emptyset$. The denominator is positive under the hypotheses, so $x/0$ plays no role.
+</li>
+<li><strong><code>eq14</code>, <code>eq15</code>, <code>eq20</code> are scalar, per-node statements</strong>, not derivatives of $U_i$. The link for first derivatives is a separate theorem, <code>hasGradientAt_ownPayoff</code>, at feasible points. Nothing states the second-order version: vanishing cross-node second derivatives, the Hessian, or the sign of either expression.
+</li>
+<li><strong><code>eq5</code> covers finite $c$ only.</strong> The case $a&#39;/a\to\infty$ (limit $0$) is not included. $c\ge0$ is automatic. <strong><code>eq4</code></strong> is just continuity of $\phi$ at $(0,0)$, and is stronger than a one-sided limit.
+</li>
+<li><strong><code>bestResponse</code> is an arbitrary choice.</strong> It is a true best response for $z\ge0$, and unique if $\gamma_i&gt;0$ or $\lambda_i&gt;0$, which <code>eq22</code> assumes. For other $z$ it may be the default $0$. No stated theorem uses it there.
+</li>
+<li><strong>Degenerate cases allowed.</strong> $V=\emptyset$ or $b_i=0$ gives one-point action sets. <code>lemma1_strict</code>, <code>lemma2</code> and uniqueness are then trivial. This is harmless.
+</li>
+<li><strong>Weight on <code>lemma2</code>.</strong> It needs both $\gamma_i&gt;0$, so it does not cover all cases of <code>theorem1</code>; the file treats $\gamma_i=0&lt;\lambda_i$ separately. The property is strict, with no strong-monotonicity constant. The gradient is a true one at feasible points (denominators are $\ge1$), so the default value $0$ is not used.
+</li>
+<li><strong><code>alpha_pos_iff</code> is about $\alpha$, not about spend.</strong> To conclude $a_n&gt;0$ one also needs $a=f(\mu,z)$ and $b_i&gt;0$; this is not stated.
+</li>
+<li><strong>Assumption $b_i\le B_i$</strong> is used only to get $B_i\ge0$. Initial opinions exactly $0$ or $1$ are excluded.
+</li>
+</ol>
 <p><strong>No concerns</strong> for: <code>phi_symm</code> (its hypothesis is necessary, since both $\phi$ terms are $0$ otherwise), <code>lemma1</code>, <code>theorem1_exists</code>, <code>isNashEquilibrium_iff</code>, <code>normalized_payoff_add</code> (it holds even at zero denominators because $U_{\rm col}$ is defined through $1-\phi_n$), <code>uba_mem_iff</code>, <code>aip_pos</code>, <code>sum_opinion_eq</code>, <code>exampleProfile_isNashEquilibrium</code> and <code>example_unique</code>. In the example neither the caps nor the budgets bind, so it does not illustrate $\mu&gt;0$. The square roots in <code>alpha</code> and <code>sortingIndex</code> never have negative arguments when $z\ge0$ and $\mu+\lambda_i&gt;0$ (resp. $z\geq 0$).</p></div>
+      </details>
     </section>
 
     <section id="verification">
