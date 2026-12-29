@@ -1,0 +1,32 @@
+name: Verify Lean 4 formalization
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan / Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Build & forbid sorry (-EhasSorry)
+        run: lake build
+
+      - name: Audit axioms (standard axioms only)
+        run: |
+          OUT=$(lake env lean Axioms.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"; then
+            echo "Non-standard axiom detected!" >&2
+            exit 1
+          fi

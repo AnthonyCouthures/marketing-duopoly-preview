@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 616 766" width="616" height="766" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="#57606a"/>
+  </marker>
+</defs>
+<style>
+  .bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bp-edge { fill: none; stroke: #57606a; stroke-width: 1.45; }
+  .bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0" y="0" width="616" height="766" rx="8" fill="#ffffff"/>
+<g class="bp-lib-cluster">
+  <rect x="39.5" y="6.0" width="537.0" height="88.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="49.5" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" d="M 299.0 287.0 C 299.0 311.1, 219.0 320.4, 219.0 344.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 317.0 287.0 C 317.0 309.0, 416.0 316.5, 416.0 338.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 201.0 395.0 C 201.0 421.7, 122.0 431.8, 122.0 458.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 237.0 395.0 C 237.0 421.7, 494.0 431.8, 494.0 458.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 219.0 395.0 C 219.0 419.3, 299.0 428.5, 299.0 452.8" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 122.0 509.0 C 122.0 533.6, 93.0 543.0, 93.0 567.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 129.5 77.0 C 98.9 144.0, 268.4 169.5, 299.0 236.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 495.0 83.0 C 605.5 155.0, 427.5 380.8, 317.0 452.8" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 316.5 83.0 C 206.0 155.0, 18.5 495.6, 129.0 567.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 308.0 185.0 C 308.0 207.0, 317.0 214.5, 317.0 236.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 476.0 509.0 C 476.0 535.7, 300.5 545.8, 300.5 572.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 494.0 509.0 C 456.9 581.0, 357.9 608.7, 395.0 680.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 512.0 509.0 C 512.0 535.7, 497.5 545.8, 497.5 572.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 102.0 629.0 C 102.0 651.0, 222.5 658.5, 222.5 680.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 120.0 629.0 C 120.0 651.0, 377.0 658.7, 377.0 680.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M 308.0 515.0 C 308.0 537.0, 111.0 544.5, 111.0 566.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved">
+    <title>Opinion Network &amp; AIP — Proved as stated (MarketingDuopoly.Network.sum_opinion_eq)</title>
+    <rect class="bp-shape" x="213.0" y="138.0" width="190.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.0" y="161.0" fill="#0b3d1a">Opinion Network &amp; AIP</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Duopoly Game (10)–(12) — Proved as stated (MarketingDuopoly.Campaign.game)</title>
+    <rect class="bp-shape" x="209.5" y="240.0" width="197.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.0" y="263.0" fill="#0b3d1a">Duopoly Game (10)–(12)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma 1 (Concavity) — Proved as stated (MarketingDuopoly.Campaign.lemma1)</title>
+    <ellipse class="bp-shape" cx="219.0" cy="371.0" rx="94.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="219.0" y="371.0" fill="#0b3d1a">Lemma 1 (Concavity)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma 2 (Rosen DSC) — Proved as stated (MarketingDuopoly.Campaign.lemma2)</title>
+    <ellipse class="bp-shape" cx="122.0" cy="485.0" rx="94.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="122.0" y="485.0" fill="#0b3d1a">Lemma 2 (Rosen DSC)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Theorem 1 (Existence) — Proved as stated (MarketingDuopoly.Campaign.theorem1_exists)</title>
+    <ellipse class="bp-shape" cx="308.0" cy="485.0" rx="64.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.0" y="478.0" fill="#0b3d1a">Theorem 1</text>
+    <text class="bp-label" x="308.0" y="492.0" fill="#0b3d1a">(Existence)</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Theorem 1 (Uniqueness) — Proved (corrected / extra hypothesis) (MarketingDuopoly.Campaign.theorem1)</title>
+    <ellipse class="bp-shape" cx="111.0" cy="599.0" rx="67.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="111.0" y="592.0" fill="#5c2b06">Theorem 1</text>
+    <text class="bp-label" x="111.0" y="606.0" fill="#5c2b06">(Uniqueness)</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Uniqueness Counterexample — Refuted (counterexample proved) (MarketingDuopoly.Campaign.theorem1_fails)</title>
+    <ellipse class="bp-shape" cx="416.0" cy="371.0" rx="75.0" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="416.0" y="364.0" fill="#6b0b22">Uniqueness</text>
+    <text class="bp-label" x="416.0" y="378.0" fill="#6b0b22">Counterexample</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Proposition 1 (KKT) — Proved (corrected / extra hypothesis) (MarketingDuopoly.Campaign.proposition1)</title>
+    <ellipse class="bp-shape" cx="494.0" cy="485.0" rx="94.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="494.0" y="485.0" fill="#5c2b06">Proposition 1 (KKT)</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Eq. (29) Multiplier — Proved (corrected / extra hypothesis) (MarketingDuopoly.Campaign.eq29)</title>
+    <ellipse class="bp-shape" cx="300.5" cy="599.0" rx="94.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="300.5" y="599.0" fill="#5c2b06">Eq. (29) Multiplier</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Sorting Remark — Refuted (counterexample proved) (MarketingDuopoly.Campaign.sorting_remark_fails)</title>
+    <ellipse class="bp-shape" cx="497.5" cy="599.0" rx="75.0" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="497.5" y="599.0" fill="#6b0b22">Sorting Remark</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Proposition 2 (Interior NE) — Proved (corrected / extra hypothesis) (MarketingDuopoly.Campaign.proposition2)</title>
+    <ellipse class="bp-shape" cx="386.0" cy="713.0" rx="71.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="386.0" y="706.0" fill="#5c2b06">Proposition 2</text>
+    <text class="bp-label" x="386.0" y="720.0" fill="#5c2b06">(Interior NE)</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope">
+    <title>Eq. (21) BR Convergence — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="222.5" cy="713.0" rx="64.0" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="222.5" y="706.0" fill="#475569">Eq. (21) BR</text>
+    <text class="bp-label" x="222.5" y="720.0" fill="#475569">Convergence</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Constrained Game — GameTheoryLib foundation (GameTheoryLib.ConstrainedGame)</title>
+    <rect class="bp-shape" x="53.5" y="30.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="129.5" y="53.0" fill="#321963">Constrained Game</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Concave Nash Existence — GameTheoryLib foundation (GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn)</title>
+    <ellipse class="bp-shape" cx="495.0" cy="53.0" rx="67.5" ry="29.0" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="495.0" y="46.0" fill="#321963">Concave Nash</text>
+    <text class="bp-label" x="495.0" y="60.0" fill="#321963">Existence</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Rosen Uniqueness (DSC) — GameTheoryLib foundation (GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone)</title>
+    <ellipse class="bp-shape" cx="316.5" cy="53.0" rx="83.0" ry="29.0" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="316.5" y="46.0" fill="#321963">Rosen Uniqueness</text>
+    <text class="bp-label" x="316.5" y="60.0" fill="#321963">(DSC)</text>
+  </g>
+</g>
+</svg>

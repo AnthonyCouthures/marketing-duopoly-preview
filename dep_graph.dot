@@ -1,0 +1,42 @@
+digraph blueprint {
+  rankdir=TB;
+  bgcolor="transparent";
+  graph [fontname="Helvetica", pad="0.25", nodesep="0.4", ranksep="0.55"];
+  node [fontname="Helvetica", fontsize="11", penwidth="1.6"];
+  edge [color="#6b6375", arrowsize="0.75", penwidth="1.2"];
+  subgraph cluster_gtl {
+    label="GameTheoryLib foundations";
+    style="rounded,filled"; color="#cbbbc8"; fillcolor="#faf7fc"; fontcolor="#4d227a"; fontsize="10";
+    "lib:GameTheoryLib.ConstrainedGame" [label="Constrained Game", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn" [label="Concave Nash\\nExistence", shape=ellipse, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone" [label="Rosen Uniqueness\\n(DSC)", shape=ellipse, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+  }
+  "network_model" [label="Opinion Network &\\nAIP", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "campaign_game" [label="Duopoly Game\\n(10)–(12)", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "lemma1" [label="Lemma 1 (Concavity)", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "lemma2" [label="Lemma 2 (Rosen DSC)", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "theorem1_exists" [label="Theorem 1\\n(Existence)", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "theorem1" [label="Theorem 1\\n(Uniqueness)", shape=ellipse, style="filled", fillcolor="#fde68a", color="#b45309", fontcolor="#5c2b06"];
+  "theorem1_fails" [label="Uniqueness\\nCounterexample", shape=ellipse, style="filled", fillcolor="#fecdd3", color="#be123c", fontcolor="#6b0b22"];
+  "proposition1" [label="Proposition 1 (KKT)", shape=ellipse, style="filled", fillcolor="#fde68a", color="#b45309", fontcolor="#5c2b06"];
+  "eq29" [label="Eq. (29) Multiplier", shape=ellipse, style="filled", fillcolor="#fde68a", color="#b45309", fontcolor="#5c2b06"];
+  "sorting_remark" [label="Sorting Remark", shape=ellipse, style="filled", fillcolor="#fecdd3", color="#be123c", fontcolor="#6b0b22"];
+  "proposition2" [label="Proposition 2\\n(Interior NE)", shape=ellipse, style="filled", fillcolor="#fde68a", color="#b45309", fontcolor="#5c2b06"];
+  "br_dynamics" [label="Eq. (21) BR\\nConvergence", shape=ellipse, style="filled,dashed", fillcolor="#f8fafc", color="#64748b", fontcolor="#475569"];
+  "campaign_game" -> "lemma1";
+  "campaign_game" -> "theorem1_fails";
+  "lemma1" -> "lemma2";
+  "lemma1" -> "proposition1";
+  "lemma1" -> "theorem1_exists";
+  "lemma2" -> "theorem1";
+  "lib:GameTheoryLib.ConstrainedGame" -> "campaign_game";
+  "lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn" -> "theorem1_exists";
+  "lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone" -> "theorem1";
+  "network_model" -> "campaign_game";
+  "proposition1" -> "eq29";
+  "proposition1" -> "proposition2";
+  "proposition1" -> "sorting_remark";
+  "theorem1" -> "br_dynamics";
+  "theorem1" -> "proposition2";
+  "theorem1_exists" -> "theorem1";
+}

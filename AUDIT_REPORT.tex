@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=bpPlum,urlcolor=bpAccent]{hyperref}
+
+\definecolor{bpPlum}{HTML}{4D227A}
+\definecolor{bpAccent}{HTML}{9C1963}
+\definecolor{bpMuted}{HTML}{524B5C}
+\definecolor{bpEdge}{HTML}{6B6375}
+\definecolor{bpRowAlt}{HTML}{FAF7FC}
+\definecolor{bpProvedFill}{HTML}{9CEC8B}
+\definecolor{bpProvedBg}{HTML}{EAF7F0}
+\definecolor{bpProvedStroke}{HTML}{1A7F37}
+\definecolor{bpFixedFill}{HTML}{FDE68A}
+\definecolor{bpFixedStroke}{HTML}{B45309}
+\definecolor{bpFixedBg}{HTML}{FEF9E7}
+\definecolor{bpCounterFill}{HTML}{FECDD3}
+\definecolor{bpCounterStroke}{HTML}{BE123C}
+\definecolor{bpCounterBg}{HTML}{FFF1F4}
+\definecolor{bpScopeFill}{HTML}{F4F6F8}
+\definecolor{bpScopeStroke}{HTML}{64748B}
+\definecolor{bpLibFill}{HTML}{F0EAF7}
+\definecolor{bpLibStroke}{HTML}{4D227A}
+
+\newcommand{\bppill}[3]{%
+  \tcbox[on line, colback=#1, colframe=#2!65!white, boxrule=0.5pt, arc=6pt,
+         left=5pt, right=5pt, top=1.5pt, bottom=1.5pt, boxsep=0pt,
+         fontupper=\sffamily\scriptsize\bfseries\color{#2}]{#3}%
+}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
+\textbf{Marketing resource allocation in duopolies over social networks}}
+\author{Vineeth S. Varma, Irina-C. Mor\u{a}rescu, Samson Lasaulce, Samuel Martin\\{\small\emph{IEEE Control Systems Letters, 2(4), 593--598, (2018)}}}
+\date{{\small Formalized by @darthpsykoz}}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Scorecard:} & 5 proved as stated $\cdot$ 4 proved (fixed) $\cdot$ 2 counterexamples $\cdot$ 1 out of scope \\
+\textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{14e5ef2a}) \\
+\textbf{Interactive web:} & \href{https://anthonycouthures.github.io/marketing-duopoly-preview/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://anthonycouthures.github.io/marketing-duopoly-preview/AUDIT_REPORT.html}{Interactive HTML Report} \\
+\textbf{Repository:} & \url{https://github.com/darthpsykoz/marketing-duopoly-lean} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Errata (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\section*{Dependency Graph (Classical Lean Blueprint)}\label{sec:graph}
+\begin{center}
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[
+  >={Stealth[length=2.4mm, width=1.8mm, inset=0.75mm]},
+  bpdef/.style={rectangle, rounded corners=3pt, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=4.5pt, minimum height=0.72cm},
+  bpthm/.style={ellipse, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=3pt, minimum height=0.76cm},
+  bpedge/.style={->, draw=bpEdge, line width=0.75pt}
+]
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n0) at (6.55,11.63) {Opinion Network \& AIP};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n1) at (6.55,9.67) {Duopoly Game (10)--(12)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n2) at (4.66,7.60) {Lemma 1 (Concavity)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n3) at (2.60,5.40) {Lemma 2 (Rosen DSC)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n4) at (6.55,5.40) {Theorem 1\\(Existence)};
+  \node[bpthm, fill=bpFixedFill, draw=bpFixedStroke] (n5) at (2.36,3.21) {Theorem 1\\(Uniqueness)};
+  \node[bpthm, fill=bpCounterFill, draw=bpCounterStroke] (n6) at (8.85,7.60) {Uniqueness\\Counterexample};
+  \node[bpthm, fill=bpFixedFill, draw=bpFixedStroke] (n7) at (10.51,5.40) {Proposition 1 (KKT)};
+  \node[bpthm, fill=bpFixedFill, draw=bpFixedStroke] (n8) at (6.39,3.21) {Eq. (29) Multiplier};
+  \node[bpthm, fill=bpCounterFill, draw=bpCounterStroke] (n9) at (10.59,3.21) {Sorting Remark};
+  \node[bpthm, fill=bpFixedFill, draw=bpFixedStroke] (n10) at (8.21,1.02) {Proposition 2\\(Interior NE)};
+  \node[bpthm, fill=bpScopeFill, draw=bpScopeStroke, dashed] (n11) at (4.73,1.02) {Eq. (21) BR\\Convergence};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n12) at (2.76,13.71) {Constrained Game};
+  \node[bpthm, fill=bpLibFill, draw=bpLibStroke] (n13) at (10.53,13.71) {Concave Nash\\Existence};
+  \node[bpthm, fill=bpLibFill, draw=bpLibStroke] (n14) at (6.73,13.71) {Rosen Uniqueness\\(DSC)};
+  \draw[bpedge] (n1) -- (n2);
+  \draw[bpedge] (n1) -- (n6);
+  \draw[bpedge] (n2) -- (n3);
+  \draw[bpedge] (n2) -- (n7);
+  \draw[bpedge] (n2) -- (n4);
+  \draw[bpedge] (n3) -- (n5);
+  \draw[bpedge] (n12) -- (n1);
+  \draw[bpedge] (n13) -- (n4);
+  \draw[bpedge] (n14) -- (n5);
+  \draw[bpedge] (n0) -- (n1);
+  \draw[bpedge] (n7) -- (n8);
+  \draw[bpedge] (n7) -- (n10);
+  \draw[bpedge] (n7) -- (n9);
+  \draw[bpedge] (n5) -- (n11);
+  \draw[bpedge] (n5) -- (n10);
+  \draw[bpedge] (n4) -- (n5);
+\end{tikzpicture}%
+}
+\par\smallskip\nopagebreak
+% Visual classical blueprint legend (two crisp aligned rows)
+\begin{tikzpicture}[baseline=-0.5ex, font=\sffamily\scriptsize]
+  \node[rectangle, rounded corners=1.5pt, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.55cm, minimum height=0.28cm] (l1) at (0,0) {};
+  \node[right=3pt of l1, text=bpMuted] {Definition};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.6cm, minimum height=0.3cm] (l2) at (3.4,0) {};
+  \node[right=3pt of l2, text=bpMuted] {Theorem / Lemma};
+  \node[rectangle, rounded corners=1.5pt, draw=bpLibStroke, fill=bpLibFill, minimum width=0.55cm, minimum height=0.28cm] (l7) at (7.4,0) {};
+  \node[right=3pt of l7, text=bpMuted] {GameTheoryLib foundation};
+  \node[ellipse, draw=bpProvedStroke, fill=bpProvedFill, minimum width=0.55cm, minimum height=0.28cm] (l3) at (0,-0.55) {};
+  \node[right=3pt of l3, text=bpMuted] {Proved};
+  \node[ellipse, draw=bpFixedStroke, fill=bpFixedFill, minimum width=0.55cm, minimum height=0.28cm] (l4) at (3.4,-0.55) {};
+  \node[right=3pt of l4, text=bpMuted] {Fixed};
+  \node[ellipse, draw=bpCounterStroke, fill=bpCounterFill, minimum width=0.55cm, minimum height=0.28cm] (l5) at (7.4,-0.55) {};
+  \node[right=3pt of l5, text=bpMuted] {Counterexample};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, dashed, minimum width=0.55cm, minimum height=0.28cm] (l6) at (11.2,-0.55) {};
+  \node[right=3pt of l6, text=bpMuted] {Out of scope};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\section*{Errata, Missing Hypotheses, and Counterexamples}\label{sec:errata}
+{\small\color{bpMuted} All items below are stated in the paper's own mathematical notation; formal Lean witnesses appear in each card footer.}
+
+\medskip
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpFixedStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Theorem 1 uniqueness needs $\gamma$$_i$ > 0 or $\lambda$$_i$ > 0 for each firm},
+  subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Theorem 1, p. 595 $\cdot$ Hypothesis / formula fixed}
+\textbf{Printed in paper:} The paper assumes only $\gamma_i \ge 0$ and $\lambda_i \ge 0$ and states that the pure Nash equilibrium is unique.
+
+\medskip
+\textbf{Diagnosis:} On a 1-node campaign with $\gamma_1 = \gamma_2 = \lambda_1 = \lambda_2 = 0$ and $b_i > 0$, all feasible profiles are equilibria.
+
+\medskip
+\textbf{Suggested revision:} Add the hypothesis that $\gamma_i > 0$ or $\lambda_i > 0$ for each firm $i \in \{1, 2\}$ in Theorem 1 (and Propositions 1--2).
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1378}{\texttt{theorem1\_\allowbreak fails}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpFixedStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Factor $\gamma$$_i$ is missing in equations (27)--(29) and eq. (24) can divide by zero},
+  subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Proposition 1 \& Eq. (29), p. 596 $\cdot$ Hypothesis / formula fixed}
+\textbf{Printed in paper:} The proof defines $d_{i,n} = \rho_n(x_{0,n;-i} + a_{-i,n})$ without $\gamma_i$, and eq. (24) divides by $\mu_{0;i} + \lambda_i$ without guarding $\lambda_i = \mu_{0;i} = 0$.
+
+\medskip
+\textbf{Diagnosis:} With $\gamma_i \ne 1$, the printed formula (29) gives the wrong multiplier $\mu$; with $\lambda_i = 0$ and slack budget, eq. (24) divides by zero.
+
+\medskip
+\textbf{Suggested revision:} Define $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)--(29), require $W_2 \ne \emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\lambda_i + \mu_{0;i} = 0$.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L901}{\texttt{eq29}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpCounterBg, colframe=bpCounterStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Post-Proposition 1 sorting remark is false as stated},
+  subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Remark after Prop. 1, p. 596 $\cdot$ Counterexample proved}
+\textbf{Printed in paper:} The remark claims that sorting agents by increasing $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ orders them by decreasing optimal investment $\beta_{i,n}$.
+
+\medskip
+\textbf{Counterexample:} 2-node campaign with $x_0 \equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights: node 0 has smaller index ($0.5 < 0.625$) but receives strictly less spend ($a_0 = 1 < 6 = a_1$).
+
+\medskip
+\textbf{Suggested revision:} State that sorting by $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ identifies the active set $\{n : \beta_{i,n} > 0\}$ (agents below threshold $1/\sqrt{\mu_i + \lambda_i}$), rather than monotonicity of the spend magnitudes.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1339}{\texttt{sorting\_\allowbreak remark\_\allowbreak fails}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpFixedStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Interior spend in Proposition 2 is affine in $\rho$$_n$, not proportional},
+  subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Proposition 2 \& Eq. (30), p. 596 $\cdot$ Hypothesis / formula fixed}
+\textbf{Printed in paper:} The text states that interior equilibrium allocation increases proportionally with $\rho_n$.
+
+\medskip
+\textbf{Diagnosis:} Whenever $x_{i,n} \in (0, 1)$, doubling $\rho_n$ does not double $\sigma_{i,n}$ because of the $-x_{i,n}$ term.
+
+\medskip
+\textbf{Suggested revision:} Replace "increases proportionally with $\rho_n$" with "is affine and strictly increasing in $\rho_n$ (shifted by $-x_{i,n}$)".
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1030}{\texttt{proposition2\_\allowbreak compare}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
+\end{tcolorbox}
+
+
+\clearpage
+\section*{Summary of Verified Paper Results}\label{sec:map}
+{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration.}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
+\midrule
+\textbf{Opinion Network \& AIP}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1223}{\texttt{sum\_\allowbreak opinion\_\allowbreak eq}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Laplacian dynamics $\dot x = -Lx$, positive agent influence powers $\rho_n > 0$, and total opinion identity $\sum_n x_n(T) = \rho^\top x(0^+)$. \\
+\addlinespace[5pt]
+\textbf{Duopoly Game (10)--(12)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L129}{\texttt{game}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Two-firm marketing allocation game with response $\phi(x,a,a') = (x+a)/(1+a+a')$, budget caps $B_i$, per-node caps $b_i$, and limits (4)--(5). \\
+\addlinespace[5pt]
+\textbf{Lemma 1 (Concavity)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L366}{\texttt{lemma1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Each firm's payoff $a_i \mapsto U_i(a_i, a_{-i})$ is concave on $A_i$, and strictly concave when $\gamma_i > 0$. \\
+\addlinespace[5pt]
+\textbf{Lemma 2 (Rosen DSC)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L467}{\texttt{lemma2}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & When $\gamma_1, \gamma_2 > 0$, the marketing game is diagonally strictly concave with weights $r_i = 1/\gamma_i$. \\
+\addlinespace[5pt]
+\textbf{Theorem 1 (Existence)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L586}{\texttt{theorem1\_\allowbreak exists}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A pure Nash equilibrium always exists without extra assumptions on $\gamma_i, \lambda_i$. \\
+\addlinespace[5pt]
+\textbf{Theorem 1 (Uniqueness)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L610}{\texttt{theorem1}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Unique pure Nash equilibrium holds provided $\gamma_i > 0$ or $\lambda_i > 0$ for each firm; fails when $\gamma_i = \lambda_i = 0$. \\
+\addlinespace[5pt]
+\textbf{Uniqueness Counterexample}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1378}{\texttt{theorem1\_\allowbreak fails}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & 1-node counterexample with $\gamma_i = \lambda_i = 0$ where every feasible profile is a Nash equilibrium. \\
+\addlinespace[5pt]
+\textbf{Proposition 1 (KKT)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L796}{\texttt{proposition1}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Water-filling KKT best-response characterization (23)--(24), fixing the $\lambda_i = \mu_i = 0$ division-by-zero boundary case. \\
+\addlinespace[5pt]
+\textbf{Eq. (29) Multiplier}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L901}{\texttt{eq29}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Closed-form Lagrange multiplier identity (29) after restoring the missing factor $\gamma_i$ inside the square root. \\
+\addlinespace[5pt]
+\textbf{Sorting Remark}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1339}{\texttt{sorting\_\allowbreak remark\_\allowbreak fails}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & 2-node counterexample refuting that smaller sorting index $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ implies larger spend (indices $0.5 < 0.625$ give spends $1 < 6$). \\
+\addlinespace[5pt]
+\textbf{Proposition 2 (Interior NE)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L957}{\texttt{proposition2}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Interior Nash equilibrium formula (30): affine and strictly increasing in $\rho_n$ (rather than proportional, due to $-x_{i,n}$). \\
+\addlinespace[5pt]
+\textbf{Eq. (21) BR Convergence} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & Convergence of continuous/discrete best-response dynamics (21) and numerical plots (Section IV); not formalized. \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{}{}
+
+\clearpage
+\section*{Blind LaTeX Audit}\label{sec:audit}
+
+Reconstructed from the comment-free code and the library definitions only. The source paper was not consulted, and proofs were not checked.
+
+\subsection*{1. The model}
+
+\textbf{Conventions.} $V$ is a finite type (possibly empty) of nodes and $N=|V|$. The firms are {\footnotesize\texttt{row}} and {\footnotesize\texttt{col}}. $\bar\imath=$ {\footnotesize\texttt{rival i}} is the other firm. Vectors live in {\footnotesize\texttt{EuclideanSpace $\mathbb{R}$ V}}. In Lean $x/0=0$ and $\sqrt{y}=0$ for $y<0$.
+
+\subsubsection*{Network ({\footnotesize\texttt{Network V}})}
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item Data: $w\in\mathbb R^{V\times V}$ with $w_{mn}\ge 0$, and a horizon $T>0$. \textbf{Nothing is assumed about the diagonal}, symmetry or connectivity.
+  \item {\footnotesize\texttt{laplacian}}:
+\end{itemize}
+$$L_{mn}=\begin{cases}\sum_{k} w_{mk} & m=n\\ -w_{mn} & m\ne n.\end{cases}$$
+ The diagonal sum includes $k=m$, so $\sum_n L_{mn}=w_{mm}$, which is $0$ only if there is no self-weight.
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item {\footnotesize\texttt{aip}}: $v^\top=\mathbf 1^\top e^{-TL}$, i.e. $v_n=\sum_m (e^{-TL})_{mn}$ (column sums).
+\end{itemize}
+
+\subsubsection*{Response function}
+{\footnotesize\texttt{phi}}: $\displaystyle \phi(x,a,a')=\frac{x+a}{1+a+a'}$ for all real arguments ($0$ if the denominator vanishes).
+({\footnotesize\texttt{phi\_\allowbreak mem\_\allowbreak Ioo}}: $x\in(0,1)$, $a,a'\ge0\Rightarrow\phi\in(0,1)$.)
+
+\subsubsection*{Campaign ({\footnotesize\texttt{Campaign V}})}
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item $\rho_n>0$; $x_{0,n}\in(0,1)$ for every $n$.
+  \item For each firm $i$: $\gamma_i\ge0$, $\lambda_i\ge0$, $b_i\ge0$, $B_i\ge b_i$ (hence $B_i\ge 0$).
+  \item $\rho$ is a \textbf{free positive vector}. The structure contains no network, and nothing requires $\rho=$ {\footnotesize\texttt{aip}}.
+  \item {\footnotesize\texttt{opinion}}: $x_{\rm row,n}=x_{0,n}$, $x_{\rm col,n}=1-x_{0,n}$, so $x_{i,n}+x_{\bar\imath,n}=1$ and both are $>0$.
+\end{itemize}
+
+\textbf{Actions.} $\displaystyle A_i=\{a\in\mathbb R^V: 0\le a_n\le b_i\ \forall n,\ \sum_n a_n\le B_i\}$ (nonempty, convex, compact).
+
+\textbf{Payoffs} ({\footnotesize\texttt{game}}). With $\phi_n=\phi(x_{0,n},a_{{\rm row},n},a_{{\rm col},n})$ ({\footnotesize\texttt{postOpinion}}),
+$$U_{\rm row}=\gamma_{\rm row}\sum_n\rho_n\phi_n-\lambda_{\rm row}\sum_n a_{{\rm row},n},\qquad U_{\rm col}=\gamma_{\rm col}\sum_n\rho_n(1-\phi_n)-\lambda_{\rm col}\sum_n a_{{\rm col},n}.$$
+Payoffs are defined on all of $\mathbb R^V\times\mathbb R^V$; the strategic game restricts firm $i$ to $A_i$. {\footnotesize\texttt{ownPayoff x i a}} is $U_i$ with firm $i$'s action in $x$ replaced by $a$.
+
+\textbf{{\footnotesize\texttt{utility}}.} $\displaystyle u_i(a,z)=\gamma_i\sum_n\rho_n\phi(x_{i,n},a_n,z_n)-\lambda_i\sum_n a_n$. It equals $U_i$ when all $1+a_n+z_n\neq0$, in particular at feasible profiles.
+
+\textbf{Best response.} {\footnotesize\texttt{IsBestResponse i z a}}: $a\in A_i$ and $u_i(c,z)\le u_i(a,z)$ for all $c\in A_i$. The function {\footnotesize\texttt{bestResponse i z}} $=\beta_i(z)$ is \emph{some chosen} best response if one exists, and $0$ otherwise. One exists whenever $z\ge0$.
+
+\textbf{{\footnotesize\texttt{marginal}}.} $\displaystyle M_{i,n}(z,t)=\frac{\gamma_i\rho_n(x_{\bar\imath,n}+z)}{(1+t+z)^2}-\lambda_i$ ($z$ = rival's spend, $t$ = own spend, $x_{\bar\imath,n}=1-x_{i,n}$).
+
+\textbf{{\footnotesize\texttt{alpha}}.} $\displaystyle \alpha_{i,n}(\mu,z)=\sqrt{\frac{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}{\mu+\lambda_i}}-1-z_n.$
+
+\textbf{{\footnotesize\texttt{allocation}}.}
+$$f_{i,n}(\mu,z)=\begin{cases} b_i & \mu+\lambda_i=0\\ \min\{b_i,\max\{0,\alpha_{i,n}(\mu,z)\}\} & \text{otherwise.}\end{cases}$$
+
+\textbf{{\footnotesize\texttt{k}}.} $k_i(\mu)=\gamma_i/(\lambda_i+\mu_i)$ for $\mu:\text{Firm}\to\mathbb R$.
+
+\textbf{{\footnotesize\texttt{uba}}.} $\bar a_i=(B_i/N)\mathbf 1$ (uniform budget allocation; not always feasible).
+
+\textbf{{\footnotesize\texttt{got}}} (a single real number, for firm {\footnotesize\texttt{row}} only):
+$$\mathrm{got}=\frac{u_{\rm row}(\beta_{\rm row}(\bar a_{\rm col}),\bar a_{\rm col})-u_{\rm row}(\bar a_{\rm row},\bar a_{\rm col})}{u_{\rm row}(\bar a_{\rm row},\bar a_{\rm col})}.$$
+
+\textbf{{\footnotesize\texttt{sortingIndex}}.} $\displaystyle s_{i,n}(z)=\frac{1+z_n}{\sqrt{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}}.$
+
+\textbf{{\footnotesize\texttt{pseudoGradient}}.} For weights $r$, $g(x,r)=\big(r_i\nabla_{x_i}U_i(x)\big)_i$, where the gradient is Mathlib's {\footnotesize\texttt{gradient}} ($0$ if not differentiable).
+
+\textbf{{\footnotesize\texttt{IsDiagonallyStrictlyConcave r}}.} For all feasible $x\neq y$: $\langle x-y,\;g(x,r)-g(y,r)\rangle<0$. This is Rosen's condition; the file shows it equivalent to strict monotonicity of the library's $-g$.
+
+\textbf{Auxiliary {\footnotesize\texttt{IsMultiplier i z a $\mu$}}} (KKT): $\mu\ge0$; $\mu(\sum a_n-B_i)=0$; for all $n$, $a_n<b_i\Rightarrow M_{i,n}(z_n,a_n)\le\mu$ and $a_n>0\Rightarrow M_{i,n}(z_n,a_n)\ge\mu$.
+
+\textbf{Nash equilibrium} (library): $\sigma_i\in A_i$ and $U_i(c,\sigma_{\bar\imath})\le U_i(\sigma)$ for all $i$, $c\in A_i$ (pure strategies).
+
+\subsection*{2. Statements}
+
+Unless stated otherwise, $C$ is an arbitrary campaign on an arbitrary finite $V$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{eq4}}}. For all $x\in\mathbb R$: $\phi(x,a,a')\to x$ as $(a,a')\to(0,0)$ in $\mathbb R^2$.
+  \item \textbf{{\footnotesize\texttt{eq5}}}. Along any nontrivial filter, if $a\to+\infty$, $a'\to+\infty$, $a'/a\to c\in\mathbb R$, then $\phi(x,a,a')\to\frac1{1+c}$, for every $x\in\mathbb R$.
+  \item \textbf{{\footnotesize\texttt{phi\_\allowbreak symm}}}. If $1+a+a'\ne0$: $\phi(x,a,a')=1-\phi(1-x,a',a)$.
+  \item \textbf{{\footnotesize\texttt{eq14}}}. If $1+t+z\neq0$: $\frac{d}{ds}\big[\gamma_i\rho_n\phi(x_{i,n},s,z)-\lambda_is\big]_{s=t}=M_{i,n}(z,t)$.
+  \item \textbf{{\footnotesize\texttt{eq15}}}. If $1+t+z\ne0$: $\displaystyle\partial_tM_{i,n}(z,t)=-\frac{2\gamma_i\rho_n(1-x_{i,n}+z)}{(1+t+z)^3}$.
+  \item \textbf{{\footnotesize\texttt{eq20}}}. If $1+t+z\ne0$: $\displaystyle\partial_zM_{i,n}(z,t)=\gamma_i\rho_n\frac{-1-z+2x_{i,n}+t}{(1+t+z)^3}$.
+  \item \textbf{{\footnotesize\texttt{lemma1}}}. If $x_j\in A_j$ for both $j$, then for each $i$, $a\mapsto U_i(a,x_{\bar\imath})$ is concave on $A_i$.
+  \item \textbf{{\footnotesize\texttt{lemma1\_\allowbreak strict}}}. Same, with $\gamma_i>0$: strictly concave on $A_i$.
+  \item \textbf{{\footnotesize\texttt{lemma2}}}. If $\gamma_i>0$ for both firms, the game is diagonally strictly concave with $r_i=1/\gamma_i$.
+  \item \textbf{{\footnotesize\texttt{theorem1\_\allowbreak exists}}}. A pure Nash equilibrium exists (no extra hypothesis).
+  \item \textbf{{\footnotesize\texttt{theorem1}}}. If for each $i$, $\gamma_i>0$ or $\lambda_i>0$, there is exactly one pure Nash equilibrium.
+  \item \textbf{{\footnotesize\texttt{isNashEquilibrium\_\allowbreak iff}}}. For a feasible profile $\sigma$: $\sigma$ is Nash $\iff$ for each $i$, $\sigma_i$ is a best response (for $u_i$) to $\sigma_{\bar\imath}$.
+  \item \textbf{{\footnotesize\texttt{proposition1}}}. If ($\gamma_i>0$ or $\lambda_i>0$) and $z\ge0$ componentwise, then for any $a\in\mathbb R^V$, $a$ is a best response to $z$ $\iff$
+\end{itemize}
+$$\exists\mu\ge0:\ a_n=f_{i,n}(\mu,z)\ \forall n,\quad \sum_na_n\le B_i,\quad \mu\Big(\sum_na_n-B_i\Big)=0.$$
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{proposition1\_\allowbreak of\_\allowbreak lam\_\allowbreak pos}}}. If $\lambda_i>0$ and $z\ge0$: $\exists\mu\ge0$ with
+\end{itemize}
+$$\beta_{i,n}(z)=\min\Big\{b_i,\max\Big\{0,\sqrt{\tfrac{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}{\mu+\lambda_i}}-1-z_n\Big\}\Big\}\ \forall n,$$
+ $\sum_n\beta_{i,n}(z)\le B_i$ and $\mu(\sum_n\beta_{i,n}(z)-B_i)=0$.
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{eq22}}}. If for each $i$, $\gamma_i>0$ or $\lambda_i>0$, then for a feasible profile: $\sigma$ is Nash $\iff\beta_i(\sigma_{\bar\imath})-\sigma_i=0$ for both $i$.
+  \item \textbf{{\footnotesize\texttt{eq29}}}. Let $\mu+\lambda_i>0$, $a_n=f_{i,n}(\mu,z)$ for all $n$, $\sum_na_n=B_i$, $\gamma_i>0$, $z\ge0$, $W_1=\{n:a_n=b_i\}$, $W_2=\{n:0<a_n<b_i\}$ and $W_2\neq\emptyset$. Then
+\end{itemize}
+$$\mu=\left(\frac{\sum_{n\in W_2}\sqrt{\gamma_i\rho_n(x_{\bar\imath,n}+z_n)}}{B_i-b_i|W_1|+|W_2|+\sum_{n\in W_2}z_n}\right)^2-\lambda_i.$$
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{proposition2}}}. Let each $i$ have $\gamma_i>0$ or $\lambda_i>0$, and let $\sigma$ be Nash. Then there is $\mu:\text{Firm}\to\mathbb R$ such that
+  \item $\mu_i\ge0$ and $\mu_i(\sum_n\sigma_{i,n}-B_i)=0$;
+  \item $\sigma_{i,n}=f_{i,n}(\mu_i,\sigma_{\bar\imath})$ for all $i,n$;
+  \item for each $n$, one of: some firm has $\sigma_{i,n}=0$; or some firm has $\sigma_{i,n}=b_i$; or for \textbf{both} $i$: $0<\sigma_{i,n}<b_i$, $\lambda_i+\mu_i>0$, $k_i>0$ and
+\end{itemize}
+$$\sigma_{i,n}=\Big(\frac{k_i}{k_i+k_{\bar\imath}}\Big)^2k_{\bar\imath}\,\rho_n-x_{i,n}.$$
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{proposition2\_\allowbreak compare}}}. Same hypotheses, $i$ fixed: $\exists s>0$ such that for all $m,n$ at which both firms are strictly interior, $\sigma_{i,m}-\sigma_{i,n}=s(\rho_m-\rho_n)-(x_{i,m}-x_{i,n})$.
+  \item \textbf{{\footnotesize\texttt{normalized\_\allowbreak payoff\_\allowbreak add}}}. If both $\gamma_i>0$, for every $x$ (feasible or not):
+\end{itemize}
+$$\frac{U_{\rm row}}{\gamma_{\rm row}}+\frac{U_{\rm col}}{\gamma_{\rm col}}=\sum_n\rho_n-\frac{\lambda_{\rm row}}{\gamma_{\rm row}}\sum_nx_{{\rm row},n}-\frac{\lambda_{\rm col}}{\gamma_{\rm col}}\sum_nx_{{\rm col},n}.$$
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{uba\_\allowbreak mem\_\allowbreak iff}}}. If $V\ne\emptyset$: $\bar a_i\in A_i\iff B_i/N\le b_i$.
+  \item \textbf{{\footnotesize\texttt{got\_\allowbreak nonneg}}}. If $V\neq\emptyset$, $B_{\rm row}/N\le b_{\rm row}$ and $u_{\rm row}(\bar a_{\rm row},\bar a_{\rm col})>0$, then $\mathrm{got}\ge0$.
+  \item \textbf{{\footnotesize\texttt{aip\_\allowbreak pos}}}. For every network and $n$: $v_n>0$.
+  \item \textbf{{\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}}}. If $x:\mathbb R\to\mathbb R^V$ is continuous on $[0,T]$ and $\dot x=-Lx$ on $(0,T)$, then $\sum_nx_n(T)=v^\top x(0)$.
+  \item \textbf{{\footnotesize\texttt{sum\_\allowbreak aip}}}. If $w_{nn}=0$ for all $n$: $\sum_nv_n=N$.
+  \item \textbf{{\footnotesize\texttt{aip\_\allowbreak eq\_\allowbreak one}}}. If $\mathbf 1^\top L=0$: $v_n=1$ for all $n$.
+  \item \textbf{{\footnotesize\texttt{alpha\_\allowbreak pos\_\allowbreak iff}}}. If $\mu+\lambda_i>0$, $\gamma_i>0$, $z_n\ge0$: $\alpha_{i,n}(\mu,z)>0\iff s_{i,n}(z)<1/\sqrt{\mu+\lambda_i}$.
+  \item \textbf{{\footnotesize\texttt{sorting\_\allowbreak remark\_\allowbreak fails}}}. There exist a two-node campaign, $z\in A_{\rm col}$ and a best response $a$ of {\footnotesize\texttt{row}} to $z$ with $s_{{\rm row},0}(z)<s_{{\rm row},1}(z)$ but $a_0<a_1$. Witness: $\rho=(8,512/19)$, $x_0\equiv\frac12$, $\gamma=\lambda=1$, $b=10$, $B=100$, $z=(0,9)$, $a=(1,6)$, indices $0.5<0.625$.
+  \item \textbf{{\footnotesize\texttt{theorem1\_\allowbreak fails}}}. There is a one-node campaign without a unique Nash equilibrium. Witness: $\gamma=\lambda=0$ for both firms.
+  \item \textbf{{\footnotesize\texttt{exampleProfile\_\allowbreak isNashEquilibrium}}}. Two nodes, $w_{01}=w_{10}=1$, zero diagonal, $T=1$, $\rho=$ {\footnotesize\texttt{aip}} $=(1,1)$, $x_0\equiv\frac12$, $\gamma=1$, $\lambda=\frac1{10}$, $b=3$, $B=10$: both firms spending $2$ at each node is Nash.
+  \item \textbf{{\footnotesize\texttt{example\_\allowbreak unique}}}. Every Nash equilibrium of that example equals that profile.
+\end{itemize}
+
+\subsection*{3. Suspicions}
+
+\textbf{Overall.} I found no unsatisfiable hypothesis and no vacuous theorem. The example campaign satisfies the hypotheses of the main results, with an interior equilibrium. The points below are gaps in strength or scope, most serious first.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{sorting\_\allowbreak remark\_\allowbreak fails}} is narrower than its name.}
+  \item $z=(0,9)$ is only a \emph{feasible} rival action. The pair is not claimed to be an equilibrium, so the theorem does not refute an ordering claim restricted to equilibria.
+  \item Its $\rho$ sums to about $34.9$. By {\footnotesize\texttt{sum\_\allowbreak aip}}, a two-node network without self-weights has $\sum v_n=2$, and self-weights can only lower this. So **this $\rho$ is not the {\footnotesize\texttt{aip}} of any two-node network**. This looks repairable, since only the products $\gamma_i\rho_n$ enter $s$, $M$ and $f$: rescale $\rho$ down and $\gamma$ up. The file does not do so.
+  \item It refutes "smaller index $\Rightarrow$ at least as much spend". It does not refute "smaller index $\Rightarrow$ funded first": {\footnotesize\texttt{alpha\_\allowbreak pos\_\allowbreak iff}} in fact supports that, and both nodes are funded in the witness. Which claim the source makes must be checked.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{The network and the game are not connected by any theorem.} {\footnotesize\texttt{Campaign}} takes any $\rho>0$. Only {\footnotesize\texttt{exampleCampaign}} sets $\rho=$ {\footnotesize\texttt{aip}}. No theorem says that $\sum_n\rho_n\phi_n$ is the total opinion at time $T$ when the dynamics start from the post-campaign opinions. This follows from {\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}} with $x(0)=$ {\footnotesize\texttt{postOpinion}}, but is not stated. The game results are more general as a result, so this is a presentation gap, not an error.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Self-weights.} $L_{nn}$ includes $w_{nn}$, so with self-weights $L\mathbf 1\ne0$, constants are not preserved and $L$ is not a Laplacian in the usual sense. {\footnotesize\texttt{sum\_\allowbreak aip}} correctly assumes a zero diagonal. {\footnotesize\texttt{aip\_\allowbreak pos}} and {\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}} hold regardless. In {\footnotesize\texttt{aip\_\allowbreak eq\_\allowbreak one}} the hypothesis $\mathbf 1^\top L=0$ already forces a zero diagonal (sum it over the columns), so it means exactly "weight-balanced, no self-weights".
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{proposition2\_\allowbreak compare}} hides the slope.} It gives only \emph{some} $s>0$, not $s=(k_i/(k_i+k_{\bar\imath}))^2k_{\bar\imath}$, even though the proof uses that value. If no node is interior for both firms it is vacuous ($s=1$ is used); with only one, it is trivial.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{proposition2}} says little at boundary nodes.} If \emph{either} firm is at $0$ or at its cap at node $n$, part 3 gives no closed form, not even for the other firm; only the implicit formula in part 2 remains. The cases are not claimed to be exclusive. $\mu$ is existential, with no uniqueness.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item **The case $\mu+\lambda_i=0$ is patched by hand.** {\footnotesize\texttt{allocation}} returns $b_i$ there. Without the patch, Lean's $x/0=0$ would give $\alpha=-1-z_n$ and allocation $0$, which is wrong. The patch is the right limit when $\gamma_i>0$. If the source states the formula without this case, {\footnotesize\texttt{proposition1}} is a corrected version; {\footnotesize\texttt{proposition1\_\allowbreak of\_\allowbreak lam\_\allowbreak pos}} is the literal formula, under $\lambda_i>0$.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item **Extra hypothesis "$\gamma_i>0$ or $\lambda_i>0$"** in {\footnotesize\texttt{theorem1}}, {\footnotesize\texttt{proposition1}}, {\footnotesize\texttt{eq22}} and {\footnotesize\texttt{proposition2}}. It is genuinely needed in general: {\footnotesize\texttt{theorem1\_\allowbreak fails}} shows this for uniqueness. That counterexample is the degenerate one, where both payoffs are identically $0$. It shows the hypothesis cannot simply be dropped, not that it is necessary in each instance (e.g. $b=0$ gives uniqueness anyway).
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{got}}.}
+  \item It is defined for {\footnotesize\texttt{row}} only.
+  \item If the denominator is $0$ then {\footnotesize\texttt{got}} $=0$, and if it is negative the sign flips. {\footnotesize\texttt{got\_\allowbreak nonneg}} avoids both by assuming the denominator is positive, and assumes the uniform allocation of {\footnotesize\texttt{row}} is feasible.
+  \item Feasibility of the rival's uniform allocation is neither required nor mentioned, so {\footnotesize\texttt{got}} may be measured against an infeasible rival action.
+  \item The hypothesis {\footnotesize\texttt{Nonempty V}} is redundant (positive utility implies it).
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{eq29}} is implicit and conditional.} $W_1,W_2$ depend on $a$, hence on $\mu$, so it is an identity satisfied by $\mu$, not a way to compute it. A binding budget is assumed, as is $W_2\ne\emptyset$. It does not mention best responses or equilibria, and does not assert $\mu\ge0$. The hypothesis $\mu+\lambda_i>0$ is redundant given $W_2\neq\emptyset$. The denominator is positive under the hypotheses, so $x/0$ plays no role.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{eq14}}, {\footnotesize\texttt{eq15}}, {\footnotesize\texttt{eq20}} are scalar, per-node statements}, not derivatives of $U_i$. The link for first derivatives is a separate theorem, {\footnotesize\texttt{hasGradientAt\_\allowbreak ownPayoff}}, at feasible points. Nothing states the second-order version: vanishing cross-node second derivatives, the Hessian, or the sign of either expression.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item **{\footnotesize\texttt{eq5}} covers finite $c$ only.** The case $a'/a\to\infty$ (limit $0$) is not included. $c\ge0$ is automatic. \textbf{{\footnotesize\texttt{eq4}}} is just continuity of $\phi$ at $(0,0)$, and is stronger than a one-sided limit.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{{\footnotesize\texttt{bestResponse}} is an arbitrary choice.} It is a true best response for $z\ge0$, and unique if $\gamma_i>0$ or $\lambda_i>0$, which {\footnotesize\texttt{eq22}} assumes. For other $z$ it may be the default $0$. No stated theorem uses it there.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Degenerate cases allowed.} $V=\emptyset$ or $b_i=0$ gives one-point action sets. {\footnotesize\texttt{lemma1\_\allowbreak strict}}, {\footnotesize\texttt{lemma2}} and uniqueness are then trivial. This is harmless.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Weight on {\footnotesize\texttt{lemma2}}.} It needs both $\gamma_i>0$, so it does not cover all cases of {\footnotesize\texttt{theorem1}}; the file treats $\gamma_i=0<\lambda_i$ separately. The property is strict, with no strong-monotonicity constant. The gradient is a true one at feasible points (denominators are $\ge1$), so the default value $0$ is not used.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item **{\footnotesize\texttt{alpha\_\allowbreak pos\_\allowbreak iff}} is about $\alpha$, not about spend.** To conclude $a_n>0$ one also needs $a=f(\mu,z)$ and $b_i>0$; this is not stated.
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item **Assumption $b_i\le B_i$** is used only to get $B_i\ge0$. Initial opinions exactly $0$ or $1$ are excluded.
+\end{itemize}
+
+\textbf{No concerns} for: {\footnotesize\texttt{phi\_\allowbreak symm}} (its hypothesis is necessary, since both $\phi$ terms are $0$ otherwise), {\footnotesize\texttt{lemma1}}, {\footnotesize\texttt{theorem1\_\allowbreak exists}}, {\footnotesize\texttt{isNashEquilibrium\_\allowbreak iff}}, {\footnotesize\texttt{normalized\_\allowbreak payoff\_\allowbreak add}} (it holds even at zero denominators because $U_{\rm col}$ is defined through $1-\phi_n$), {\footnotesize\texttt{uba\_\allowbreak mem\_\allowbreak iff}}, {\footnotesize\texttt{aip\_\allowbreak pos}}, {\footnotesize\texttt{sum\_\allowbreak opinion\_\allowbreak eq}}, {\footnotesize\texttt{exampleProfile\_\allowbreak isNashEquilibrium}} and {\footnotesize\texttt{example\_\allowbreak unique}}. In the example neither the caps nor the budgets bind, so it does not illustrate $\mu>0$. The square roots in {\footnotesize\texttt{alpha}} and {\footnotesize\texttt{sortingIndex}} never have negative arguments when $z\ge0$ and $\mu+\lambda_i>0$ (resp. $z\geq 0$).
+
+
+
+\clearpage
+\section*{Appendix: Lean Declaration Index}\label{sec:appendix}
+{\small\color{bpMuted} Full Lean 4 identifiers and source locations for reproducibility.}
+
+\medskip
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
+\midrule
+Opinion Network \& AIP & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1223}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Network.\allowbreak sum\_\allowbreak opinion\_\allowbreak eq}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:1223} \\
+Duopoly Game (10)--(12) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L129}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak game}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:129} \\
+Lemma 1 (Concavity) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L366}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak lemma1}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:366} \\
+Lemma 2 (Rosen DSC) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L467}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak lemma2}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:467} \\
+Theorem 1 (Existence) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L586}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak theorem1\_\allowbreak exists}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:586} \\
+Theorem 1 (Uniqueness) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L610}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak theorem1}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:610} \\
+Uniqueness Counterexample & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1378}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak theorem1\_\allowbreak fails}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:1378} \\
+Proposition 1 (KKT) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L796}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak proposition1}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:796} \\
+Eq. (29) Multiplier & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L901}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak eq29}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:901} \\
+Sorting Remark & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1339}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak sorting\_\allowbreak remark\_\allowbreak fails}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:1339} \\
+Proposition 2 (Interior NE) & \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L957}{\texttt{Marketing\allowbreak Duopoly.\allowbreak Campaign.\allowbreak proposition2}} & \texttt{Marketing\allowbreak Duopoly.\allowbreak lean:957} \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{}{}
+
+
+\end{document}

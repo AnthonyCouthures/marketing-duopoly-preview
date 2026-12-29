@@ -1,0 +1,262 @@
+{
+  "key": "VMLM18",
+  "title": "Marketing resource allocation in duopolies over social networks",
+  "formalizer": "@darthpsykoz",
+  "repo": "https://github.com/darthpsykoz/marketing-duopoly-lean",
+  "commit": "41303400ec0e76a33b2ba796f54333dcee668c9e",
+  "lean": "4.36.0",
+  "gtlRev": "14e5ef2ae340ed3217f4f0ebd57174c91c68904d",
+  "checkFile": "Axioms.lean",
+  "graphUrl": "https://anthonycouthures.github.io/marketing-duopoly-preview/dep_graph.html",
+  "reportUrl": "https://anthonycouthures.github.io/marketing-duopoly-preview/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "Marketing resource allocation in duopolies over social networks",
+    "authors": [
+      "Vineeth S. Varma",
+      "Irina-C. Morărescu",
+      "Samson Lasaulce",
+      "Samuel Martin"
+    ],
+    "journal": "IEEE Control Systems Letters",
+    "volume": 2,
+    "number": 4,
+    "pages": "593–598",
+    "year": 2018,
+    "url": "https://hal.science/hal-01814187"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.ConstrainedGame",
+      "label": "Constrained Game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.ConcaveVI",
+      "blueprintLabel": "thm:constrained-game-vi",
+      "summary": "Continuous N-player game with convex compact action sets $A_i \\subseteq E_i$ and differentiable payoffs."
+    },
+    {
+      "id": "GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn",
+      "label": "Concave Nash Existence",
+      "kind": "theorem",
+      "module": "GameTheoryLib.NormalForm.Existence",
+      "blueprintLabel": "thm:nash-existence",
+      "summary": "Debreu–Glicksberg–Fan existence of a pure Nash equilibrium for continuous concave games on compact convex sets."
+    },
+    {
+      "id": "GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone",
+      "label": "Rosen Uniqueness (DSC)",
+      "kind": "theorem",
+      "module": "GameTheoryLib.NormalForm.ConcaveVI",
+      "blueprintLabel": "thm:constrained-game-vi",
+      "summary": "Uniqueness of the pure Nash equilibrium when the weighted pseudo-gradient is strictly monotone (diagonally strictly concave)."
+    }
+  ],
+  "results": [
+    {
+      "id": "network_model",
+      "label": "Opinion Network & AIP",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "MarketingDuopoly.Network.sum_opinion_eq",
+      "file": "MarketingDuopoly.lean",
+      "line": 1223,
+      "summary": "Laplacian dynamics $\\dot x = -Lx$, positive agent influence powers $\\rho_n > 0$, and total opinion identity $\\sum_n x_n(T) = \\rho^\\top x(0^+)$.",
+      "statement": "For any weighted network with nonnegative weights and horizon $T > 0$, the agent influence powers $\\rho = (e^{-TL})^\\top \\mathbf{1}$ are strictly positive, sum to $N$ when there are no self-loops, and satisfy $\\sum_n x_n(T) = \\sum_n \\rho_n x_n(0^+)$ along $\\dot x = -Lx$."
+    },
+    {
+      "id": "campaign_game",
+      "label": "Duopoly Game (10)–(12)",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "MarketingDuopoly.Campaign.game",
+      "file": "MarketingDuopoly.lean",
+      "line": 129,
+      "summary": "Two-firm marketing allocation game with response $\\phi(x,a,a') = (x+a)/(1+a+a')$, budget caps $B_i$, per-node caps $b_i$, and limits (4)–(5).",
+      "statement": "Each firm $i \\in \\{1,2\\}$ chooses $a_i \\in [0, b_i]^N$ with $\\sum_n a_{i,n} \\le B_i$ to maximize $U_i(a_1, a_2) = \\gamma_i \\sum_n \\rho_n \\phi(x_{i,n}, a_{i,n}, a_{-i,n}) - \\lambda_i \\sum_n a_{i,n}$.",
+      "dependsOn": ["network_model"],
+      "usesLibrary": ["GameTheoryLib.ConstrainedGame"]
+    },
+    {
+      "id": "lemma1",
+      "label": "Lemma 1 (Concavity)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "MarketingDuopoly.Campaign.lemma1",
+      "file": "MarketingDuopoly.lean",
+      "line": 366,
+      "summary": "Each firm's payoff $a_i \\mapsto U_i(a_i, a_{-i})$ is concave on $A_i$, and strictly concave when $\\gamma_i > 0$.",
+      "statement": "For every feasible rival allocation $a_{-i} \\in A_{-i}$, the payoff $a_i \\mapsto U_i(a_i, a_{-i})$ is concave on $A_i$ (and strictly concave whenever $\\gamma_i > 0$).",
+      "dependsOn": ["campaign_game"]
+    },
+    {
+      "id": "lemma2",
+      "label": "Lemma 2 (Rosen DSC)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "MarketingDuopoly.Campaign.lemma2",
+      "file": "MarketingDuopoly.lean",
+      "line": 467,
+      "summary": "When $\\gamma_1, \\gamma_2 > 0$, the marketing game is diagonally strictly concave with weights $r_i = 1/\\gamma_i$.",
+      "statement": "If $\\gamma_1 > 0$ and $\\gamma_2 > 0$, then the weighted pseudo-gradient with weights $r_i = 1/\\gamma_i$ is strictly monotone on $A_1 \\times A_2$ (Rosen's diagonal strict concavity).",
+      "dependsOn": ["lemma1"]
+    },
+    {
+      "id": "theorem1_exists",
+      "label": "Theorem 1 (Existence)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "MarketingDuopoly.Campaign.theorem1_exists",
+      "file": "MarketingDuopoly.lean",
+      "line": 586,
+      "summary": "A pure Nash equilibrium always exists without extra assumptions on $\\gamma_i, \\lambda_i$.",
+      "statement": "Every marketing duopoly campaign admits at least one pure Nash equilibrium $\\sigma \\in A_1 \\times A_2$.",
+      "dependsOn": ["lemma1"],
+      "usesLibrary": ["GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn"]
+    },
+    {
+      "id": "theorem1",
+      "label": "Theorem 1 (Uniqueness)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "MarketingDuopoly.Campaign.theorem1",
+      "file": "MarketingDuopoly.lean",
+      "line": 610,
+      "summary": "Unique pure Nash equilibrium holds provided $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm; fails when $\\gamma_i = \\lambda_i = 0$.",
+      "statement": "If for each firm $i \\in \\{1, 2\\}$ we have $\\gamma_i > 0$ or $\\lambda_i > 0$, then the pure Nash equilibrium is unique.",
+      "dependsOn": ["theorem1_exists", "lemma2"],
+      "usesLibrary": ["GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone"]
+    },
+    {
+      "id": "theorem1_fails",
+      "label": "Uniqueness Counterexample",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "MarketingDuopoly.Campaign.theorem1_fails",
+      "file": "MarketingDuopoly.lean",
+      "line": 1378,
+      "summary": "1-node counterexample with $\\gamma_i = \\lambda_i = 0$ where every feasible profile is a Nash equilibrium.",
+      "statement": "When $\\gamma_i = \\lambda_i = 0$ for both firms, payoffs are identically zero and uniqueness fails on a 1-node network.",
+      "dependsOn": ["campaign_game"]
+    },
+    {
+      "id": "proposition1",
+      "label": "Proposition 1 (KKT)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "MarketingDuopoly.Campaign.proposition1",
+      "file": "MarketingDuopoly.lean",
+      "line": 796,
+      "summary": "Water-filling KKT best-response characterization (23)–(24), fixing the $\\lambda_i = \\mu_i = 0$ division-by-zero boundary case.",
+      "statement": "Under $\\gamma_i > 0$ or $\\lambda_i > 0$, an allocation $a$ is firm $i$'s best response to $z \\ge 0$ iff there exists $\\mu \\ge 0$ with complementary slackness and $a_n = \\min(b_i, \\max(0, \\sqrt{\\gamma_i \\rho_n(x_{-i,n} + z_n)/(\\mu + \\lambda_i)} - 1 - z_n))$ (interpreting division by zero as $+\\infty$).",
+      "dependsOn": ["lemma1"]
+    },
+    {
+      "id": "eq29",
+      "label": "Eq. (29) Multiplier",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "MarketingDuopoly.Campaign.eq29",
+      "file": "MarketingDuopoly.lean",
+      "line": 901,
+      "summary": "Closed-form Lagrange multiplier identity (29) after restoring the missing factor $\\gamma_i$ inside the square root.",
+      "statement": "When the budget binds and the interior set $W_2 = \\{n : 0 < a_n < b_i\\}$ is nonempty, the KKT multiplier satisfies $\\mu = \\bigl(\\frac{\\sum_{n \\in W_2} \\sqrt{\\gamma_i \\rho_n(x_{-i,n} + z_n)}}{B_i - b_i|W_1| + |W_2| + \\sum_{n \\in W_2} z_n}\\bigr)^2 - \\lambda_i$.",
+      "dependsOn": ["proposition1"]
+    },
+    {
+      "id": "sorting_remark",
+      "label": "Sorting Remark",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "MarketingDuopoly.Campaign.sorting_remark_fails",
+      "file": "MarketingDuopoly.lean",
+      "line": 1339,
+      "summary": "2-node counterexample refuting that smaller sorting index $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ implies larger spend (indices $0.5 < 0.625$ give spends $1 < 6$).",
+      "statement": "There exists a 2-node campaign and best response $a$ where node 0 has strictly smaller sorting index than node 1 ($0.5 < 0.625$) yet receives strictly less spend ($a_0 = 1 < 6 = a_1$).",
+      "dependsOn": ["proposition1"]
+    },
+    {
+      "id": "proposition2",
+      "label": "Proposition 2 (Interior NE)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "MarketingDuopoly.Campaign.proposition2",
+      "file": "MarketingDuopoly.lean",
+      "line": 957,
+      "summary": "Interior Nash equilibrium formula (30): affine and strictly increasing in $\\rho_n$ (rather than proportional, due to $-x_{i,n}$).",
+      "statement": "At every node $n$ where both firms are strictly interior at Nash equilibrium, $\\sigma_{i,n} = (\\frac{k_i}{k_i + k_{-i}})^2 k_{-i} \\rho_n - x_{i,n}$ with $k_i = \\gamma_i / (\\lambda_i + \\mu_i)$.",
+      "dependsOn": ["theorem1", "proposition1"]
+    },
+    {
+      "id": "br_dynamics",
+      "label": "Eq. (21) BR Convergence",
+      "kind": "theorem",
+      "status": "out_of_scope",
+      "leanDecl": null,
+      "file": null,
+      "line": null,
+      "summary": "Convergence of continuous/discrete best-response dynamics (21) and numerical plots (Section IV); not formalized.",
+      "statement": "Convergence of best-response dynamics (21) to the unique Nash equilibrium and the numerical experiments of Section IV.",
+      "dependsOn": ["theorem1"]
+    }
+  ],
+  "errata": [
+    {
+      "id": "uniqueness-zero-params",
+      "kind": "fixed",
+      "title": "Theorem 1 uniqueness needs γᵢ > 0 or λᵢ > 0 for each firm",
+      "paperRef": "Theorem 1, p. 595",
+      "resultId": "theorem1",
+      "leanDecl": "MarketingDuopoly.Campaign.theorem1_fails",
+      "file": "MarketingDuopoly.lean",
+      "line": 1378,
+      "printed": "The paper assumes only $\\gamma_i \\ge 0$ and $\\lambda_i \\ge 0$ and states that the pure Nash equilibrium is unique.",
+      "issue": "When $\\gamma_i = \\lambda_i = 0$ for both firms, payoffs are identically zero and every feasible allocation profile is a Nash equilibrium.",
+      "counterexample": "On a 1-node campaign with $\\gamma_1 = \\gamma_2 = \\lambda_1 = \\lambda_2 = 0$ and $b_i > 0$, all feasible profiles are equilibria.",
+      "latexFix": "Add the hypothesis that $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm $i \\in \\{1, 2\\}$ in Theorem 1 (and Propositions 1–2)."
+    },
+    {
+      "id": "missing-gamma-eq29",
+      "kind": "fixed",
+      "title": "Factor γᵢ is missing in equations (27)–(29) and eq. (24) can divide by zero",
+      "paperRef": "Proposition 1 & Eq. (29), p. 596",
+      "resultId": "eq29",
+      "leanDecl": "MarketingDuopoly.Campaign.eq29",
+      "file": "MarketingDuopoly.lean",
+      "line": 901,
+      "printed": "The proof defines $d_{i,n} = \\rho_n(x_{0,n;-i} + a_{-i,n})$ without $\\gamma_i$, and eq. (24) divides by $\\mu_{0;i} + \\lambda_i$ without guarding $\\lambda_i = \\mu_{0;i} = 0$.",
+      "issue": "Equations (24), (26), and (29) require $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$; when $\\lambda_i = 0$ and the budget does not bind, $\\mu_{0;i} = 0$ and the optimal spend hits the cap $b_i$.",
+      "counterexample": "With $\\gamma_i \\ne 1$, the printed formula (29) gives the wrong multiplier $\\mu$; with $\\lambda_i = 0$ and slack budget, eq. (24) divides by zero.",
+      "latexFix": "Define $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \\ne \\emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\\lambda_i + \\mu_{0;i} = 0$."
+    },
+    {
+      "id": "sorting-remark-false",
+      "kind": "counterexample",
+      "title": "Post-Proposition 1 sorting remark is false as stated",
+      "paperRef": "Remark after Prop. 1, p. 596",
+      "resultId": "sorting_remark",
+      "leanDecl": "MarketingDuopoly.Campaign.sorting_remark_fails",
+      "file": "MarketingDuopoly.lean",
+      "line": 1339,
+      "printed": "The remark claims that sorting agents by increasing $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ orders them by decreasing optimal investment $\\beta_{i,n}$.",
+      "issue": "Sorting correctly identifies which agents receive positive investment (below a common threshold), but does not order the magnitudes of positive investments.",
+      "counterexample": "2-node campaign with $x_0 \\equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights: node 0 has smaller index ($0.5 < 0.625$) but receives strictly less spend ($a_0 = 1 < 6 = a_1$).",
+      "latexFix": "State that sorting by $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ identifies the active set $\\{n : \\beta_{i,n} > 0\\}$ (agents below threshold $1/\\sqrt{\\mu_i + \\lambda_i}$), rather than monotonicity of the spend magnitudes."
+    },
+    {
+      "id": "prop2-affine-not-proportional",
+      "kind": "fixed",
+      "title": "Interior spend in Proposition 2 is affine in ρₙ, not proportional",
+      "paperRef": "Proposition 2 & Eq. (30), p. 596",
+      "resultId": "proposition2",
+      "leanDecl": "MarketingDuopoly.Campaign.proposition2_compare",
+      "file": "MarketingDuopoly.lean",
+      "line": 1030,
+      "printed": "The text states that interior equilibrium allocation increases proportionally with $\\rho_n$.",
+      "issue": "Equation (30) contains the additive offset $-x_{i,n}$, so spend is affine and increasing in $\\rho_n$ (not proportional unless $x_{i,n} = 0$).",
+      "counterexample": "Whenever $x_{i,n} \\in (0, 1)$, doubling $\\rho_n$ does not double $\\sigma_{i,n}$ because of the $-x_{i,n}$ term.",
+      "latexFix": "Replace \"increases proportionally with $\\rho_n$\" with \"is affine and strictly increasing in $\\rho_n$ (shifted by $-x_{i,n}$)\"."
+    }
+  ]
+}
