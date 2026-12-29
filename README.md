@@ -12,12 +12,20 @@ Lean 4 formalization of **Vineeth S. Varma, Irina-C. Morărescu, Samson Lasaulce
 |---:|---:|---:|---:|---|
 | **5** | **4** | **2** | **1** | `propext`, `Classical.choice`, `Quot.sound` |
 
-## What Lean caught in the paper
+## Audit findings
 
-- 🔧 **Theorem 1 uniqueness needs γᵢ > 0 or λᵢ > 0 for each firm** (Theorem 1, p. 595): When $\gamma_i = \lambda_i = 0$ for both firms, payoffs are identically zero and every feasible allocation profile is a Nash equilibrium. (`MarketingDuopoly.Campaign.theorem1_fails`)
-- 🔧 **Factor γᵢ is missing in equations (27)–(29) and eq. (24) can divide by zero** (Proposition 1 & Eq. (29), p. 596): Equations (24), (26), and (29) require $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$; when $\lambda_i = 0$ and the budget does not bind, $\mu_{0;i} = 0$ and the optimal spend hits the cap $b_i$. (`MarketingDuopoly.Campaign.eq29`)
-- ❌ **Post-Proposition 1 sorting remark is false as stated** (Remark after Prop. 1, p. 596): Sorting correctly identifies which agents receive positive investment (below a common threshold), but does not order the magnitudes of positive investments. (`MarketingDuopoly.Campaign.sorting_remark_fails`)
-- 🔧 **Interior spend in Proposition 2 is affine in ρₙ, not proportional** (Proposition 2 & Eq. (30), p. 596): Equation (30) contains the additive offset $-x_{i,n}$, so spend is affine and increasing in $\rho_n$ (not proportional unless $x_{i,n} = 0$). (`MarketingDuopoly.Campaign.proposition2_compare`)
+*Summary: 4 discrepancies / counterexamples · 1 strengthening.*
+
+- 🔧 **Theorem 1 uniqueness needs γᵢ > 0 or λᵢ > 0 for each firm** (Theorem 1, p. 595 · *Discrepancy*): Existence still holds unconditionally (`theorem1_exists`), but uniqueness fails when $\gamma_i = \lambda_i = 0$ for both firms because payoffs are identically zero and every feasible profile is Nash. (`MarketingDuopoly.Campaign.theorem1_fails`)
+- 🔧 **Factor γᵢ is missing in equations (27)–(29) and eq. (24) can divide by zero** (Proposition 1 & Eq. (29), p. 596 · *Discrepancy*): Equations (24), (26), and (29) require $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$; when $\lambda_i = 0$ and the budget does not bind, $\mu_{0;i} = 0$ and the optimal spend hits the cap $b_i$. (`MarketingDuopoly.Campaign.eq29`)
+- ❌ **Post-Proposition 1 sorting remark is false as stated** (Remark after Prop. 1, p. 596 · *Counterexample*): Sorting correctly identifies which agents receive positive investment (below a common threshold), but does not order the magnitudes of positive investments. (`MarketingDuopoly.Campaign.sorting_remark_fails`)
+- 🔧 **Interior spend in Proposition 2 is affine in ρₙ, not proportional** (Proposition 2 & Eq. (30), p. 596 · *Discrepancy*): Equation (30) contains the additive offset $-x_{i,n}$, so spend is affine and increasing in $\rho_n$ (not proportional unless $x_{i,n} = 0$). (`MarketingDuopoly.Campaign.proposition2_compare`)
+- ✨ **Pure Nash equilibrium existence holds without γᵢ > 0 or λᵢ > 0** (Theorem 1 (Existence), p. 595 · *Strengthening*): Existence itself holds for all $\gamma_i \ge 0, \lambda_i \ge 0$ (including zero-payoff degenerate cases) via Debreu–Glicksberg–Fan on compact convex action sets. (`MarketingDuopoly.Campaign.theorem1_exists`)
+
+## Modeling assumptions & verification scope
+
+- **Influence weights ρₙ:** `Campaign` takes any positive vector $\rho_n > 0$ directly as a structure field, while `Network.sum_opinion_eq` independently proves $\rho_n > 0$ and $\sum_n x_n(T) = \rho^\top x(0^+)$ from $\dot x = -Lx$. *(Game-theoretic results hold for any positive weights $\rho_n > 0$ (strictly more general); the network link is proved in the `Network` section.)*
+- **Best-response dynamics & plots:** Marked Out of scope; static equilibrium existence, uniqueness, and KKT characterizations are formalized. *(Dynamic convergence (21) and numerical figures are not machine-checked here.)*
 
 ## Dependency graph (classical Lean blueprint)
 

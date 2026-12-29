@@ -13,6 +13,7 @@
       --ink: #16131c; --muted: #524b5c; --line: #e4dae2; --line-strong: #cbbbc8;
       --plum: #4d227a; --plum-fill: #4d227a; --accent: #9c1963; --wash-plum: #f0eaf7;
       --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --strength: #0f766e; --strength-bg: #e6f7f5; --strength-line: #99e2d8;
       --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
       --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
       --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
@@ -27,6 +28,7 @@
         --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --line-strong: #5a4d63;
         --plum: #c3a6f0; --plum-fill: #6b3aa3; --accent: #f285bd; --wash-plum: #2e2340;
         --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --strength: #5eead4; --strength-bg: #123331; --strength-line: #276862;
         --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
         --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
         --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
@@ -105,10 +107,13 @@
     .bp-legend-rows { display: grid; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line) }
     .bp-legend-row { display: flex; align-items: center; gap: 8px }
 
-    /* Errata Cards */
+    /* Errata / Findings Cards */
+    .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
     .errata-list { display: grid; gap: 16px }
     .erratum-card { border: 1px solid var(--line-strong); border-left: 4px solid var(--fixed); border-radius: 9px; background: var(--surface); padding: 15px 18px }
     .erratum-card.tag-counter { border-left-color: var(--counter) }
+    .erratum-card.tag-strength { border-left-color: var(--strength) }
+    .erratum-card.tag-omitted { border-left-color: var(--scope) }
     .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px }
     .erratum-head h3 { margin: 0; font-size: 1.04rem; flex: 1 1 240px }
     .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
@@ -123,14 +128,48 @@
     .copy-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--plum); border-radius: 5px; padding: 2px 8px; font: 600 .75rem var(--sans); cursor: pointer }
     .copy-btn:hover { border-color: var(--accent); color: var(--accent) }
     .witness { font-size: .82rem; color: var(--muted) }
+    .finding-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px }
+    .finding-details summary { cursor: pointer; font: 600 .84rem var(--sans); color: var(--plum); list-style: none }
+    .finding-details summary:hover { color: var(--accent) }
+    .finding-details-body { margin-top: 10px; display: grid; gap: 10px }
+    .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
+    .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
+    .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
+    .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
 
     /* Pills & Table */
     .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .75rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
     .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
     .pill-fixed, .tag-fixed.pill { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
     .pill-counterexample, .tag-counter.pill { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
-    .pill-out_of_scope { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .tag-strength.pill { background: var(--strength-bg); color: var(--strength); border-color: var(--strength-line) }
+    .pill-out_of_scope, .tag-omitted.pill { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
     .pill-library { background: var(--wash-plum); color: var(--plum); border-color: var(--line-strong) }
+
+    /* Modeling Scope & Verification */
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px }
+    .scope-box { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); font-size: .91rem }
+    .scope-box h3 { margin: 0 0 8px; font-size: .95rem }
+    .scope-box.scope-yes { border-top: 3px solid var(--good) }
+    .scope-box.scope-yes h3 { color: var(--good) }
+    .scope-box.scope-no { border-top: 3px solid var(--plum) }
+    .scope-box.scope-no h3 { color: var(--plum) }
+    .scope-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px }
+    .delta-line { margin: 0 0 5px }
+    .delta-line:last-child { margin-bottom: 0 }
+    .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
+    .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+    .gtl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
+    .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
+    .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
+    .axiom-details summary { cursor: pointer; padding: 11px 15px; font: 600 .9rem var(--sans); color: var(--plum); background: var(--paper); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .axiom-details summary:hover { color: var(--accent) }
+    .axiom-details pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .8rem/1.55 var(--mono); border-top: 1px solid var(--line); background: var(--bg) }
+    .repro-box { border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface) }
+    .repro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 600 .84rem var(--sans); color: var(--muted) }
+    .repro-box pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .84rem/1.55 var(--mono) }
 
     .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
     .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
@@ -157,7 +196,7 @@
 
     @media (max-width: 860px) {
       .score-grid { grid-template-columns: repeat(2, 1fr) }
-      .erratum-grid { grid-template-columns: 1fr }
+      .erratum-grid, .scope-grid { grid-template-columns: 1fr }
     }
     @media print {
       .hero-actions, .bp-toolbar, .copy-btn, dialog.bp-modal { display: none !important }
@@ -370,10 +409,11 @@
     </section>
 
     <section id="errata">
-      <h2>Errata, Missing Hypotheses &amp; Counterexamples</h2>
+      <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
+      <div class="findings-strip"><span class="pill tag-fixed">4 discrepancies / counterexamples</span> <span class="pill tag-strength">1 strengthening (weaker hyp.)</span></div>
       <div class="errata-list"><article class="erratum-card tag-fixed" id="erratum-uniqueness-zero-params">
       <header class="erratum-head">
-        <span class="pill tag-fixed">Hypothesis / formula fixed</span>
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
         <span class="erratum-ref">Theorem 1, p. 595</span>
         <h3>Theorem 1 uniqueness needs γᵢ &gt; 0 or λᵢ &gt; 0 for each firm</h3>
       </header>
@@ -383,22 +423,29 @@
           <p>The paper assumes only $\gamma_i \ge 0$ and $\lambda_i \ge 0$ and states that the pure Nash equilibrium is unique.</p>
         </div>
         <div class="erratum-col">
-          <h4>Diagnosis & gap</h4>
-          <p>On a 1-node campaign with $\gamma_1 = \gamma_2 = \lambda_1 = \lambda_2 = 0$ and $b_i &gt; 0$, all feasible profiles are equilibria.</p>
+          <h4>Exact gap &amp; diagnosis</h4>
+          <p>On a 1-node campaign with $\gamma_1 = \gamma_2 = \lambda_1 = \lambda_2 = 0$ and $b_i = B_i = 1$, every feasible profile is a Nash equilibrium, refuting uniqueness (existence still holds).</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1378" target="_blank" rel="noopener" title="MarketingDuopoly.Campaign.theorem1_fails"><code>theorem1_fails</code></a></p>
         </div>
         <div class="erratum-col erratum-fix">
           <div class="fix-head">
-            <h4>Suggested LaTeX fix</h4>
-            <button type="button" class="copy-btn" data-copy="Add the hypothesis that $\gamma_i &gt; 0$ or $\lambda_i &gt; 0$ for each firm $i \in \{1, 2\}$ in Theorem 1 (and Propositions 1–2).">Copy LaTeX</button>
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Add the hypothesis that $\gamma_i &gt; 0$ or $\lambda_i &gt; 0$ for each firm $i \in \{1, 2\}$ to the uniqueness clause of Theorem 1 (and Propositions 1–2).">Copy LaTeX</button>
           </div>
-          <p>Add the hypothesis that $\gamma_i &gt; 0$ or $\lambda_i &gt; 0$ for each firm $i \in \{1, 2\}$ in Theorem 1 (and Propositions 1–2).</p>
+          <p>Add the hypothesis that $\gamma_i &gt; 0$ or $\lambda_i &gt; 0$ for each firm $i \in \{1, 2\}$ to the uniqueness clause of Theorem 1 (and Propositions 1–2).</p>
         </div>
       </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>MarketingDuopoly.lean:1378</code></span><a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1378" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem theorem1_fails :
+    ∃ C : Campaign (Fin 1), ¬ ∃! σ, C.game.toStrategicGame.IsNashEquilibrium σ</code></pre></div>
+      </div>
+    </details>
     </article>
 <article class="erratum-card tag-fixed" id="erratum-missing-gamma-eq29">
       <header class="erratum-head">
-        <span class="pill tag-fixed">Hypothesis / formula fixed</span>
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
         <span class="erratum-ref">Proposition 1 &amp; Eq. (29), p. 596</span>
         <h3>Factor γᵢ is missing in equations (27)–(29) and eq. (24) can divide by zero</h3>
       </header>
@@ -408,18 +455,29 @@
           <p>The proof defines $d_{i,n} = \rho_n(x_{0,n;-i} + a_{-i,n})$ without $\gamma_i$, and eq. (24) divides by $\mu_{0;i} + \lambda_i$ without guarding $\lambda_i = \mu_{0;i} = 0$.</p>
         </div>
         <div class="erratum-col">
-          <h4>Diagnosis & gap</h4>
+          <h4>Exact gap &amp; diagnosis</h4>
           <p>With $\gamma_i \ne 1$, the printed formula (29) gives the wrong multiplier $\mu$; with $\lambda_i = 0$ and slack budget, eq. (24) divides by zero.</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L901" target="_blank" rel="noopener" title="MarketingDuopoly.Campaign.eq29"><code>eq29</code></a></p>
         </div>
         <div class="erratum-col erratum-fix">
           <div class="fix-head">
-            <h4>Suggested LaTeX fix</h4>
+            <h4>Suggested LaTeX revision</h4>
             <button type="button" class="copy-btn" data-copy="Define $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \ne \emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\lambda_i + \mu_{0;i} = 0$.">Copy LaTeX</button>
           </div>
           <p>Define $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \ne \emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\lambda_i + \mu_{0;i} = 0$.</p>
         </div>
       </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>MarketingDuopoly.lean:901</code></span><a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L901" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem eq29 {μ : ℝ} (hμ : 0 &lt; μ + C.lam i) (hf : ∀ n, a n = C.allocation i μ z n)
+    (hB : ∑ n, a n = C.B i) (hγ : 0 &lt; C.γ i) (hz : ∀ n, 0 ≤ z n) {W₁ W₂ : Finset V}
+    (h₁ : ∀ n, n ∈ W₁ ↔ a n = C.b i) (h₂ : ∀ n, n ∈ W₂ ↔ 0 &lt; a n ∧ a n &lt; C.b i)
+    (hne : W₂.Nonempty) :
+    μ = ((∑ n ∈ W₂, √(C.γ i * C.ρ n * (C.opinion (rival i) n + z n))) /
+      (C.B i - C.b i * W₁.card + W₂.card + ∑ n ∈ W₂, z n)) ^ 2 - C.lam i</code></pre></div>
+      </div>
+    </details>
     </article>
 <article class="erratum-card tag-counter" id="erratum-sorting-remark-false">
       <header class="erratum-head">
@@ -434,21 +492,29 @@
         </div>
         <div class="erratum-col">
           <h4>Machine-checked counterexample</h4>
-          <p>2-node campaign with $x_0 \equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights: node 0 has smaller index ($0.5 &lt; 0.625$) but receives strictly less spend ($a_0 = 1 &lt; 6 = a_1$).</p>
+          <p>2-node campaign with $x_0 \equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights $\rho = (38/83, 128/83)$: node 0 has strictly smaller index ($0.5 &lt; 0.625$) yet receives strictly less spend ($a_0 = 1 &lt; 6 = a_1$).</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1339" target="_blank" rel="noopener" title="MarketingDuopoly.Campaign.sorting_remark_fails"><code>sorting_remark_fails</code></a></p>
         </div>
         <div class="erratum-col erratum-fix">
           <div class="fix-head">
-            <h4>Suggested LaTeX fix</h4>
+            <h4>Suggested LaTeX revision</h4>
             <button type="button" class="copy-btn" data-copy="State that sorting by $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ identifies the active set $\{n : \beta_{i,n} &gt; 0\}$ (agents below threshold $1/\sqrt{\mu_i + \lambda_i}$), rather than monotonicity of the spend magnitudes.">Copy LaTeX</button>
           </div>
           <p>State that sorting by $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ identifies the active set $\{n : \beta_{i,n} &gt; 0\}$ (agents below threshold $1/\sqrt{\mu_i + \lambda_i}$), rather than monotonicity of the spend magnitudes.</p>
         </div>
       </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>MarketingDuopoly.lean:1339</code></span><a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1339" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem sorting_remark_fails : ∃ (C : Campaign (Fin 2)) (z a : EuclideanSpace ℝ (Fin 2)),
+    ∑ n, C.ρ n = 2 ∧ z ∈ C.actions .col ∧ C.IsBestResponse .row z a ∧
+      C.sortingIndex .row z 0 &lt; C.sortingIndex .row z 1 ∧ a 0 &lt; a 1</code></pre></div>
+      </div>
+    </details>
     </article>
 <article class="erratum-card tag-fixed" id="erratum-prop2-affine-not-proportional">
       <header class="erratum-head">
-        <span class="pill tag-fixed">Hypothesis / formula fixed</span>
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
         <span class="erratum-ref">Proposition 2 &amp; Eq. (30), p. 596</span>
         <h3>Interior spend in Proposition 2 is affine in ρₙ, not proportional</h3>
       </header>
@@ -458,18 +524,51 @@
           <p>The text states that interior equilibrium allocation increases proportionally with $\rho_n$.</p>
         </div>
         <div class="erratum-col">
-          <h4>Diagnosis & gap</h4>
+          <h4>Exact gap &amp; diagnosis</h4>
           <p>Whenever $x_{i,n} \in (0, 1)$, doubling $\rho_n$ does not double $\sigma_{i,n}$ because of the $-x_{i,n}$ term.</p>
           <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1030" target="_blank" rel="noopener" title="MarketingDuopoly.Campaign.proposition2_compare"><code>proposition2_compare</code></a></p>
         </div>
         <div class="erratum-col erratum-fix">
           <div class="fix-head">
-            <h4>Suggested LaTeX fix</h4>
+            <h4>Suggested LaTeX revision</h4>
             <button type="button" class="copy-btn" data-copy="Replace &quot;increases proportionally with $\rho_n$&quot; with &quot;is affine and strictly increasing in $\rho_n$ (shifted by $-x_{i,n}$)&quot;.">Copy LaTeX</button>
           </div>
           <p>Replace &quot;increases proportionally with $\rho_n$&quot; with &quot;is affine and strictly increasing in $\rho_n$ (shifted by $-x_{i,n}$)&quot;.</p>
         </div>
       </div>
+      
+    </article>
+<article class="erratum-card tag-strength" id="erratum-existence-unconditional">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Theorem 1 (Existence), p. 595</span>
+        <h3>Pure Nash equilibrium existence holds without γᵢ &gt; 0 or λᵢ &gt; 0</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>Theorem 1 bundles existence and uniqueness together; fixing uniqueness requires $\gamma_i &gt; 0$ or $\lambda_i &gt; 0$ for each firm.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result proved in Lean</h4>
+          <p>Proved unconditionally in <code>theorem1_exists</code> using <code>GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn</code>, cleanly separating existence from the uniqueness hypothesis.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L586" target="_blank" rel="noopener" title="MarketingDuopoly.Campaign.theorem1_exists"><code>theorem1_exists</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            <button type="button" class="copy-btn" data-copy="State existence for all $\gamma_i, \lambda_i \ge 0$, and add $\gamma_i &gt; 0 \lor \lambda_i &gt; 0$ specifically to the uniqueness claim.">Copy LaTeX</button>
+          </div>
+          <p>State existence for all $\gamma_i, \lambda_i \ge 0$, and add $\gamma_i &gt; 0 \lor \lambda_i &gt; 0$ specifically to the uniqueness claim.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>MarketingDuopoly.lean:586</code></span><a href="https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L586" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem theorem1_exists (C : Campaign V) :
+    ∃ σ, C.game.toStrategicGame.IsNashEquilibrium σ</code></pre></div>
+      </div>
+    </details>
     </article></div>
     </section>
 
@@ -554,8 +653,46 @@
       </div>
     </section>
 
+    <section id="modeling-scope">
+      <h2>Modeling Assumptions &amp; What Lean Does Not Check</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Scope</th><th>Paper vs. Lean representation</th><th>Explicit boundary</th></tr></thead>
+          <tbody><tr>
+      <td><strong>Influence weights ρₙ</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Defines agent influence powers $\rho = (e^{-TL})^\top \mathbf{1}$ from continuous-time Laplacian dynamics $\dot x = -Lx$.</p><p class="delta-line"><strong>Lean:</strong> <code>Campaign</code> takes any positive vector $\rho_n &gt; 0$ directly as a structure field, while <code>Network.sum_opinion_eq</code> independently proves $\rho_n &gt; 0$ and $\sum_n x_n(T) = \rho^\top x(0^+)$ from $\dot x = -Lx$.</p></td>
+      <td>Game-theoretic results hold for any positive weights $\rho_n &gt; 0$ (strictly more general); the network link is proved in the <code>Network</code> section.</td>
+    </tr>
+<tr>
+      <td><strong>Best-response dynamics &amp; plots</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Section III-B / IV analyze convergence of best-response dynamics (21) and numerical simulations.</p><p class="delta-line"><strong>Lean:</strong> Marked Out of scope; static equilibrium existence, uniqueness, and KKT characterizations are formalized.</p></td>
+      <td>Dynamic convergence (21) and numerical figures are not machine-checked here.</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box scope-yes">
+          <h3>Machine-checked by Lean 4</h3>
+          <ul>
+            <li>Every proved theorem follows logically from the formalized definitions with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
+            <li>Every counterexample is a constructive, kernel-verified refutation of the formalized claim.</li>
+            <li>All dependency edges and library foundations match the compiled Lean environment.</li>
+          </ul>
+        </div>
+        <div class="scope-box scope-no">
+          <h3>What Lean does not automatically check</h3>
+          <ul>
+            <li>Whether the Lean definitions faithfully capture the paper’s informal mathematical prose or economic interpretation (audited via the Blind LaTeX Audit below).</li>
+            <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
+            <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="blind-audit">
       <h2>Blind LaTeX Audit</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> Generated from <code>MarketingDuopoly.lean</code> alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer.</p>
       <div class="audit-prose"><h2>Blind audit of the Lean file</h2>
 <p>Reconstructed from the comment-free code and the library definitions only. The source paper was not consulted, and proofs were not checked.</p>
 <h3>1. The model</h3>
@@ -711,6 +848,50 @@
 </ul>
 <p><strong>No concerns</strong> for: <code>phi_symm</code> (its hypothesis is necessary, since both $\phi$ terms are $0$ otherwise), <code>lemma1</code>, <code>theorem1_exists</code>, <code>isNashEquilibrium_iff</code>, <code>normalized_payoff_add</code> (it holds even at zero denominators because $U_{\rm col}$ is defined through $1-\phi_n$), <code>uba_mem_iff</code>, <code>aip_pos</code>, <code>sum_opinion_eq</code>, <code>exampleProfile_isNashEquilibrium</code> and <code>example_unique</code>. In the example neither the caps nor the budgets bind, so it does not illustrate $\mu&gt;0$. The square roots in <code>alpha</code> and <code>sortingIndex</code> never have negative arguments when $z\ge0$ and $\mu+\lambda_i&gt;0$ (resp. $z\geq 0$).</p></div>
     </section>
+
+    <section id="verification">
+      <h2>Verification, Reproducibility &amp; GameTheoryLib Foundations</h2>
+      <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html#GameTheoryLib.ConstrainedGame" target="_blank" rel="noopener" title="GameTheoryLib.ConstrainedGame"><code>GameTheoryLib.ConstrainedGame</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Aconstrained-game-vi" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Existence.html#GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn" target="_blank" rel="noopener" title="GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn"><code>exists_isNashEquilibrium_of_concaveOn</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Anash-existence" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html#GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone" target="_blank" rel="noopener" title="GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone"><code>isNashEquilibrium_eq_of_strictlyMonotone</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Aconstrained-game-vi" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span></div>
+      <details class="axiom-details">
+        <summary>
+          <span>View verbatim <code>#print axioms</code> audit (11 declarations) ▾</span>
+          <span class="pill pill-proved">Standard axioms only</span>
+        </summary>
+        <pre><code>&#39;MarketingDuopoly.Network.sum_opinion_eq&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.game&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.lemma1&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.lemma2&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.theorem1_exists&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.theorem1&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.theorem1_fails&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.proposition1&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.eq29&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.sorting_remark_fails&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;MarketingDuopoly.Campaign.proposition2&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</code></pre>
+      </details>
+      <div class="repro-box">
+        <div class="repro-head">
+          <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib 14e5ef2a)</span>
+          <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Axioms.lean    # print axioms of headline theorems">Copy commands</button>
+        </div>
+        <pre><code>lake exe cache get          # download Mathlib binaries
+lake build                  # verify 0 sorry (-EhasSorry)
+lake env lean Axioms.lean    # print axioms of headline theorems</code></pre>
+      </div>
+    </section>
   </main>
 
   <dialog class="bp-modal" id="bp-modal">
@@ -723,7 +904,7 @@
 
   <script>
   (() => {
-    const DATA = {"nodes":{"network_model":{"id":"network_model","label":"Opinion Network & AIP","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Network.sum_opinion_eq","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1223","sourceLabel":"MarketingDuopoly.lean:1223","blueprintUrl":null,"summary":"Laplacian dynamics $\\dot x = -Lx$, positive agent influence powers $\\rho_n > 0$, and total opinion identity $\\sum_n x_n(T) = \\rho^\\top x(0^+)$.","statement":"For any weighted network with nonnegative weights and horizon $T > 0$, the agent influence powers $\\rho = (e^{-TL})^\\top \\mathbf{1}$ are strictly positive, sum to $N$ when there are no self-loops, and satisfy $\\sum_n x_n(T) = \\sum_n \\rho_n x_n(0^+)$ along $\\dot x = -Lx$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["campaign_game"],"isLibrary":false},"campaign_game":{"id":"campaign_game","label":"Duopoly Game (10)–(12)","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.game","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L129","sourceLabel":"MarketingDuopoly.lean:129","blueprintUrl":null,"summary":"Two-firm marketing allocation game with response $\\phi(x,a,a') = (x+a)/(1+a+a')$, budget caps $B_i$, per-node caps $b_i$, and limits (4)–(5).","statement":"Each firm $i \\in \\{1,2\\}$ chooses $a_i \\in [0, b_i]^N$ with $\\sum_n a_{i,n} \\le B_i$ to maximize $U_i(a_1, a_2) = \\gamma_i \\sum_n \\rho_n \\phi(x_{i,n}, a_{i,n}, a_{-i,n}) - \\lambda_i \\sum_n a_{i,n}$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.ConstrainedGame","network_model"],"succs":["lemma1","theorem1_fails"],"isLibrary":false},"lemma1":{"id":"lemma1","label":"Lemma 1 (Concavity)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.lemma1","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L366","sourceLabel":"MarketingDuopoly.lean:366","blueprintUrl":null,"summary":"Each firm's payoff $a_i \\mapsto U_i(a_i, a_{-i})$ is concave on $A_i$, and strictly concave when $\\gamma_i > 0$.","statement":"For every feasible rival allocation $a_{-i} \\in A_{-i}$, the payoff $a_i \\mapsto U_i(a_i, a_{-i})$ is concave on $A_i$ (and strictly concave whenever $\\gamma_i > 0$).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["campaign_game"],"succs":["lemma2","proposition1","theorem1_exists"],"isLibrary":false},"lemma2":{"id":"lemma2","label":"Lemma 2 (Rosen DSC)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.lemma2","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L467","sourceLabel":"MarketingDuopoly.lean:467","blueprintUrl":null,"summary":"When $\\gamma_1, \\gamma_2 > 0$, the marketing game is diagonally strictly concave with weights $r_i = 1/\\gamma_i$.","statement":"If $\\gamma_1 > 0$ and $\\gamma_2 > 0$, then the weighted pseudo-gradient with weights $r_i = 1/\\gamma_i$ is strictly monotone on $A_1 \\times A_2$ (Rosen's diagonal strict concavity).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma1"],"succs":["theorem1"],"isLibrary":false},"theorem1_exists":{"id":"theorem1_exists","label":"Theorem 1 (Existence)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.theorem1_exists","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L586","sourceLabel":"MarketingDuopoly.lean:586","blueprintUrl":null,"summary":"A pure Nash equilibrium always exists without extra assumptions on $\\gamma_i, \\lambda_i$.","statement":"Every marketing duopoly campaign admits at least one pure Nash equilibrium $\\sigma \\in A_1 \\times A_2$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma1","lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn"],"succs":["theorem1"],"isLibrary":false},"theorem1":{"id":"theorem1","label":"Theorem 1 (Uniqueness)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.theorem1","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L610","sourceLabel":"MarketingDuopoly.lean:610","blueprintUrl":null,"summary":"Unique pure Nash equilibrium holds provided $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm; fails when $\\gamma_i = \\lambda_i = 0$.","statement":"If for each firm $i \\in \\{1, 2\\}$ we have $\\gamma_i > 0$ or $\\lambda_i > 0$, then the pure Nash equilibrium is unique.","axioms":[],"unexpectedAxioms":[],"errataIds":["uniqueness-zero-params"],"preds":["lemma2","lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","theorem1_exists"],"succs":["br_dynamics","proposition2"],"isLibrary":false},"theorem1_fails":{"id":"theorem1_fails","label":"Uniqueness Counterexample","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"MarketingDuopoly.Campaign.theorem1_fails","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1378","sourceLabel":"MarketingDuopoly.lean:1378","blueprintUrl":null,"summary":"1-node counterexample with $\\gamma_i = \\lambda_i = 0$ where every feasible profile is a Nash equilibrium.","statement":"When $\\gamma_i = \\lambda_i = 0$ for both firms, payoffs are identically zero and uniqueness fails on a 1-node network.","axioms":[],"unexpectedAxioms":[],"errataIds":["uniqueness-zero-params"],"preds":["campaign_game"],"succs":[],"isLibrary":false},"proposition1":{"id":"proposition1","label":"Proposition 1 (KKT)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.proposition1","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L796","sourceLabel":"MarketingDuopoly.lean:796","blueprintUrl":null,"summary":"Water-filling KKT best-response characterization (23)–(24), fixing the $\\lambda_i = \\mu_i = 0$ division-by-zero boundary case.","statement":"Under $\\gamma_i > 0$ or $\\lambda_i > 0$, an allocation $a$ is firm $i$'s best response to $z \\ge 0$ iff there exists $\\mu \\ge 0$ with complementary slackness and $a_n = \\min(b_i, \\max(0, \\sqrt{\\gamma_i \\rho_n(x_{-i,n} + z_n)/(\\mu + \\lambda_i)} - 1 - z_n))$ (interpreting division by zero as $+\\infty$).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma1"],"succs":["eq29","proposition2","sorting_remark"],"isLibrary":false},"eq29":{"id":"eq29","label":"Eq. (29) Multiplier","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.eq29","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L901","sourceLabel":"MarketingDuopoly.lean:901","blueprintUrl":null,"summary":"Closed-form Lagrange multiplier identity (29) after restoring the missing factor $\\gamma_i$ inside the square root.","statement":"When the budget binds and the interior set $W_2 = \\{n : 0 \u003c a_n \u003c b_i\\}$ is nonempty, the KKT multiplier satisfies $\\mu = \\bigl(\\frac{\\sum_{n \\in W_2} \\sqrt{\\gamma_i \\rho_n(x_{-i,n} + z_n)}}{B_i - b_i|W_1| + |W_2| + \\sum_{n \\in W_2} z_n}\\bigr)^2 - \\lambda_i$.","axioms":[],"unexpectedAxioms":[],"errataIds":["missing-gamma-eq29"],"preds":["proposition1"],"succs":[],"isLibrary":false},"sorting_remark":{"id":"sorting_remark","label":"Sorting Remark","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"MarketingDuopoly.Campaign.sorting_remark_fails","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1339","sourceLabel":"MarketingDuopoly.lean:1339","blueprintUrl":null,"summary":"2-node counterexample refuting that smaller sorting index $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ implies larger spend (indices $0.5 \u003c 0.625$ give spends $1 \u003c 6$).","statement":"There exists a 2-node campaign and best response $a$ where node 0 has strictly smaller sorting index than node 1 ($0.5 \u003c 0.625$) yet receives strictly less spend ($a_0 = 1 \u003c 6 = a_1$).","axioms":[],"unexpectedAxioms":[],"errataIds":["sorting-remark-false"],"preds":["proposition1"],"succs":[],"isLibrary":false},"proposition2":{"id":"proposition2","label":"Proposition 2 (Interior NE)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.proposition2","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L957","sourceLabel":"MarketingDuopoly.lean:957","blueprintUrl":null,"summary":"Interior Nash equilibrium formula (30): affine and strictly increasing in $\\rho_n$ (rather than proportional, due to $-x_{i,n}$).","statement":"At every node $n$ where both firms are strictly interior at Nash equilibrium, $\\sigma_{i,n} = (\\frac{k_i}{k_i + k_{-i}})^2 k_{-i} \\rho_n - x_{i,n}$ with $k_i = \\gamma_i / (\\lambda_i + \\mu_i)$.","axioms":[],"unexpectedAxioms":[],"errataIds":["prop2-affine-not-proportional"],"preds":["proposition1","theorem1"],"succs":[],"isLibrary":false},"br_dynamics":{"id":"br_dynamics","label":"Eq. (21) BR Convergence","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"Convergence of continuous/discrete best-response dynamics (21) and numerical plots (Section IV); not formalized.","statement":"Convergence of best-response dynamics (21) to the unique Nash equilibrium and the numerical experiments of Section IV.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["theorem1"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.ConstrainedGame":{"id":"lib:GameTheoryLib.ConstrainedGame","label":"Constrained Game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ConstrainedGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html#GameTheoryLib.ConstrainedGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Aconstrained-game-vi","summary":"Continuous N-player game with convex compact action sets $A_i \\subseteq E_i$ and differentiable payoffs.","statement":"Continuous N-player game with convex compact action sets $A_i \\subseteq E_i$ and differentiable payoffs.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["campaign_game"],"isLibrary":true},"lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn":{"id":"lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn","label":"Concave Nash Existence","kind":"theorem","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Existence.html#GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Anash-existence","summary":"Debreu–Glicksberg–Fan existence of a pure Nash equilibrium for continuous concave games on compact convex sets.","statement":"Debreu–Glicksberg–Fan existence of a pure Nash equilibrium for continuous concave games on compact convex sets.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["theorem1_exists"],"isLibrary":true},"lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone":{"id":"lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","label":"Rosen Uniqueness (DSC)","kind":"theorem","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html#GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Aconstrained-game-vi","summary":"Uniqueness of the pure Nash equilibrium when the weighted pseudo-gradient is strictly monotone (diagonally strictly concave).","statement":"Uniqueness of the pure Nash equilibrium when the weighted pseudo-gradient is strictly monotone (diagonally strictly concave).","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["theorem1"],"isLibrary":true}},"errata":{"uniqueness-zero-params":{"id":"uniqueness-zero-params","kind":"fixed","title":"Theorem 1 uniqueness needs γᵢ > 0 or λᵢ > 0 for each firm","paperRef":"Theorem 1, p. 595","resultId":"theorem1","leanDecl":"MarketingDuopoly.Campaign.theorem1_fails","file":"MarketingDuopoly.lean","line":1378,"printed":"The paper assumes only $\\gamma_i \\ge 0$ and $\\lambda_i \\ge 0$ and states that the pure Nash equilibrium is unique.","issue":"When $\\gamma_i = \\lambda_i = 0$ for both firms, payoffs are identically zero and every feasible allocation profile is a Nash equilibrium.","counterexample":"On a 1-node campaign with $\\gamma_1 = \\gamma_2 = \\lambda_1 = \\lambda_2 = 0$ and $b_i > 0$, all feasible profiles are equilibria.","latexFix":"Add the hypothesis that $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm $i \\in \\{1, 2\\}$ in Theorem 1 (and Propositions 1–2)."},"missing-gamma-eq29":{"id":"missing-gamma-eq29","kind":"fixed","title":"Factor γᵢ is missing in equations (27)–(29) and eq. (24) can divide by zero","paperRef":"Proposition 1 & Eq. (29), p. 596","resultId":"eq29","leanDecl":"MarketingDuopoly.Campaign.eq29","file":"MarketingDuopoly.lean","line":901,"printed":"The proof defines $d_{i,n} = \\rho_n(x_{0,n;-i} + a_{-i,n})$ without $\\gamma_i$, and eq. (24) divides by $\\mu_{0;i} + \\lambda_i$ without guarding $\\lambda_i = \\mu_{0;i} = 0$.","issue":"Equations (24), (26), and (29) require $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$; when $\\lambda_i = 0$ and the budget does not bind, $\\mu_{0;i} = 0$ and the optimal spend hits the cap $b_i$.","counterexample":"With $\\gamma_i \\ne 1$, the printed formula (29) gives the wrong multiplier $\\mu$; with $\\lambda_i = 0$ and slack budget, eq. (24) divides by zero.","latexFix":"Define $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \\ne \\emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\\lambda_i + \\mu_{0;i} = 0$."},"sorting-remark-false":{"id":"sorting-remark-false","kind":"counterexample","title":"Post-Proposition 1 sorting remark is false as stated","paperRef":"Remark after Prop. 1, p. 596","resultId":"sorting_remark","leanDecl":"MarketingDuopoly.Campaign.sorting_remark_fails","file":"MarketingDuopoly.lean","line":1339,"printed":"The remark claims that sorting agents by increasing $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ orders them by decreasing optimal investment $\\beta_{i,n}$.","issue":"Sorting correctly identifies which agents receive positive investment (below a common threshold), but does not order the magnitudes of positive investments.","counterexample":"2-node campaign with $x_0 \\equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights: node 0 has smaller index ($0.5 \u003c 0.625$) but receives strictly less spend ($a_0 = 1 \u003c 6 = a_1$).","latexFix":"State that sorting by $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ identifies the active set $\\{n : \\beta_{i,n} > 0\\}$ (agents below threshold $1/\\sqrt{\\mu_i + \\lambda_i}$), rather than monotonicity of the spend magnitudes."},"prop2-affine-not-proportional":{"id":"prop2-affine-not-proportional","kind":"fixed","title":"Interior spend in Proposition 2 is affine in ρₙ, not proportional","paperRef":"Proposition 2 & Eq. (30), p. 596","resultId":"proposition2","leanDecl":"MarketingDuopoly.Campaign.proposition2_compare","file":"MarketingDuopoly.lean","line":1030,"printed":"The text states that interior equilibrium allocation increases proportionally with $\\rho_n$.","issue":"Equation (30) contains the additive offset $-x_{i,n}$, so spend is affine and increasing in $\\rho_n$ (not proportional unless $x_{i,n} = 0$).","counterexample":"Whenever $x_{i,n} \\in (0, 1)$, doubling $\\rho_n$ does not double $\\sigma_{i,n}$ because of the $-x_{i,n}$ term.","latexFix":"Replace \"increases proportionally with $\\rho_n$\" with \"is affine and strictly increasing in $\\rho_n$ (shifted by $-x_{i,n}$)\"."}}};
+    const DATA = {"nodes":{"network_model":{"id":"network_model","label":"Opinion Network & AIP","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Network.sum_opinion_eq","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1223","sourceLabel":"MarketingDuopoly.lean:1223","blueprintUrl":null,"summary":"Laplacian dynamics $\\dot x = -Lx$, positive agent influence powers $\\rho_n > 0$, and total opinion identity $\\sum_n x_n(T) = \\rho^\\top x(0^+)$.","statement":"For any weighted network with nonnegative weights and horizon $T > 0$, the agent influence powers $\\rho = (e^{-TL})^\\top \\mathbf{1}$ are strictly positive, sum to $N$ when there are no self-loops, and satisfy $\\sum_n x_n(T) = \\sum_n \\rho_n x_n(0^+)$ along $\\dot x = -Lx$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["campaign_game"],"isLibrary":false},"campaign_game":{"id":"campaign_game","label":"Duopoly Game (10)–(12)","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.game","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L129","sourceLabel":"MarketingDuopoly.lean:129","blueprintUrl":null,"summary":"Two-firm marketing allocation game with response $\\phi(x,a,a') = (x+a)/(1+a+a')$, budget caps $B_i$, per-node caps $b_i$, and limits (4)–(5).","statement":"Each firm $i \\in \\{1,2\\}$ chooses $a_i \\in [0, b_i]^N$ with $\\sum_n a_{i,n} \\le B_i$ to maximize $U_i(a_1, a_2) = \\gamma_i \\sum_n \\rho_n \\phi(x_{i,n}, a_{i,n}, a_{-i,n}) - \\lambda_i \\sum_n a_{i,n}$.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lib:GameTheoryLib.ConstrainedGame","network_model"],"succs":["lemma1","theorem1_fails"],"isLibrary":false},"lemma1":{"id":"lemma1","label":"Lemma 1 (Concavity)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.lemma1","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L366","sourceLabel":"MarketingDuopoly.lean:366","blueprintUrl":null,"summary":"Each firm's payoff $a_i \\mapsto U_i(a_i, a_{-i})$ is concave on $A_i$, and strictly concave when $\\gamma_i > 0$.","statement":"For every feasible rival allocation $a_{-i} \\in A_{-i}$, the payoff $a_i \\mapsto U_i(a_i, a_{-i})$ is concave on $A_i$ (and strictly concave whenever $\\gamma_i > 0$).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["campaign_game"],"succs":["lemma2","proposition1","theorem1_exists"],"isLibrary":false},"lemma2":{"id":"lemma2","label":"Lemma 2 (Rosen DSC)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.lemma2","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L467","sourceLabel":"MarketingDuopoly.lean:467","blueprintUrl":null,"summary":"When $\\gamma_1, \\gamma_2 > 0$, the marketing game is diagonally strictly concave with weights $r_i = 1/\\gamma_i$.","statement":"If $\\gamma_1 > 0$ and $\\gamma_2 > 0$, then the weighted pseudo-gradient with weights $r_i = 1/\\gamma_i$ is strictly monotone on $A_1 \\times A_2$ (Rosen's diagonal strict concavity).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma1"],"succs":["theorem1"],"isLibrary":false},"theorem1_exists":{"id":"theorem1_exists","label":"Theorem 1 (Existence)","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"MarketingDuopoly.Campaign.theorem1_exists","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L586","sourceLabel":"MarketingDuopoly.lean:586","blueprintUrl":null,"summary":"A pure Nash equilibrium always exists without extra assumptions on $\\gamma_i, \\lambda_i$.","statement":"Every marketing duopoly campaign admits at least one pure Nash equilibrium $\\sigma \\in A_1 \\times A_2$.","axioms":[],"unexpectedAxioms":[],"errataIds":["existence-unconditional"],"preds":["lemma1","lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn"],"succs":["theorem1"],"isLibrary":false},"theorem1":{"id":"theorem1","label":"Theorem 1 (Uniqueness)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.theorem1","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L610","sourceLabel":"MarketingDuopoly.lean:610","blueprintUrl":null,"summary":"Unique pure Nash equilibrium holds provided $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm; fails when $\\gamma_i = \\lambda_i = 0$.","statement":"If for each firm $i \\in \\{1, 2\\}$ we have $\\gamma_i > 0$ or $\\lambda_i > 0$, then the pure Nash equilibrium is unique.","axioms":[],"unexpectedAxioms":[],"errataIds":["uniqueness-zero-params"],"preds":["lemma2","lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","theorem1_exists"],"succs":["br_dynamics","proposition2"],"isLibrary":false},"theorem1_fails":{"id":"theorem1_fails","label":"Uniqueness Counterexample","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"MarketingDuopoly.Campaign.theorem1_fails","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1378","sourceLabel":"MarketingDuopoly.lean:1378","blueprintUrl":null,"summary":"1-node counterexample with $\\gamma_i = \\lambda_i = 0$ where every feasible profile is a Nash equilibrium.","statement":"When $\\gamma_i = \\lambda_i = 0$ for both firms, payoffs are identically zero and uniqueness fails on a 1-node network.","axioms":[],"unexpectedAxioms":[],"errataIds":["uniqueness-zero-params"],"preds":["campaign_game"],"succs":[],"isLibrary":false},"proposition1":{"id":"proposition1","label":"Proposition 1 (KKT)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.proposition1","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L796","sourceLabel":"MarketingDuopoly.lean:796","blueprintUrl":null,"summary":"Water-filling KKT best-response characterization (23)–(24), fixing the $\\lambda_i = \\mu_i = 0$ division-by-zero boundary case.","statement":"Under $\\gamma_i > 0$ or $\\lambda_i > 0$, an allocation $a$ is firm $i$'s best response to $z \\ge 0$ iff there exists $\\mu \\ge 0$ with complementary slackness and $a_n = \\min(b_i, \\max(0, \\sqrt{\\gamma_i \\rho_n(x_{-i,n} + z_n)/(\\mu + \\lambda_i)} - 1 - z_n))$ (interpreting division by zero as $+\\infty$).","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["lemma1"],"succs":["eq29","proposition2","sorting_remark"],"isLibrary":false},"eq29":{"id":"eq29","label":"Eq. (29) Multiplier","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.eq29","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L901","sourceLabel":"MarketingDuopoly.lean:901","blueprintUrl":null,"summary":"Closed-form Lagrange multiplier identity (29) after restoring the missing factor $\\gamma_i$ inside the square root.","statement":"When the budget binds and the interior set $W_2 = \\{n : 0 \u003c a_n \u003c b_i\\}$ is nonempty, the KKT multiplier satisfies $\\mu = \\bigl(\\frac{\\sum_{n \\in W_2} \\sqrt{\\gamma_i \\rho_n(x_{-i,n} + z_n)}}{B_i - b_i|W_1| + |W_2| + \\sum_{n \\in W_2} z_n}\\bigr)^2 - \\lambda_i$.","axioms":[],"unexpectedAxioms":[],"errataIds":["missing-gamma-eq29"],"preds":["proposition1"],"succs":[],"isLibrary":false},"sorting_remark":{"id":"sorting_remark","label":"Sorting Remark","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"MarketingDuopoly.Campaign.sorting_remark_fails","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L1339","sourceLabel":"MarketingDuopoly.lean:1339","blueprintUrl":null,"summary":"2-node counterexample refuting that smaller sorting index $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ implies larger spend (indices $0.5 \u003c 0.625$ give spends $1 \u003c 6$).","statement":"There exists a 2-node campaign and best response $a$ where node 0 has strictly smaller sorting index than node 1 ($0.5 \u003c 0.625$) yet receives strictly less spend ($a_0 = 1 \u003c 6 = a_1$).","axioms":[],"unexpectedAxioms":[],"errataIds":["sorting-remark-false"],"preds":["proposition1"],"succs":[],"isLibrary":false},"proposition2":{"id":"proposition2","label":"Proposition 2 (Interior NE)","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"MarketingDuopoly.Campaign.proposition2","sourceUrl":"https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean#L957","sourceLabel":"MarketingDuopoly.lean:957","blueprintUrl":null,"summary":"Interior Nash equilibrium formula (30): affine and strictly increasing in $\\rho_n$ (rather than proportional, due to $-x_{i,n}$).","statement":"At every node $n$ where both firms are strictly interior at Nash equilibrium, $\\sigma_{i,n} = (\\frac{k_i}{k_i + k_{-i}})^2 k_{-i} \\rho_n - x_{i,n}$ with $k_i = \\gamma_i / (\\lambda_i + \\mu_i)$.","axioms":[],"unexpectedAxioms":[],"errataIds":["prop2-affine-not-proportional"],"preds":["proposition1","theorem1"],"succs":[],"isLibrary":false},"br_dynamics":{"id":"br_dynamics","label":"Eq. (21) BR Convergence","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"Convergence of continuous/discrete best-response dynamics (21) and numerical plots (Section IV); not formalized.","statement":"Convergence of best-response dynamics (21) to the unique Nash equilibrium and the numerical experiments of Section IV.","axioms":[],"unexpectedAxioms":[],"errataIds":[],"preds":["theorem1"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.ConstrainedGame":{"id":"lib:GameTheoryLib.ConstrainedGame","label":"Constrained Game","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ConstrainedGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html#GameTheoryLib.ConstrainedGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Aconstrained-game-vi","summary":"Continuous N-player game with convex compact action sets $A_i \\subseteq E_i$ and differentiable payoffs.","statement":"Continuous N-player game with convex compact action sets $A_i \\subseteq E_i$ and differentiable payoffs.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["campaign_game"],"isLibrary":true},"lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn":{"id":"lib:GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn","label":"Concave Nash Existence","kind":"theorem","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Existence.html#GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Anash-existence","summary":"Debreu–Glicksberg–Fan existence of a pure Nash equilibrium for continuous concave games on compact convex sets.","statement":"Debreu–Glicksberg–Fan existence of a pure Nash equilibrium for continuous concave games on compact convex sets.","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["theorem1_exists"],"isLibrary":true},"lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone":{"id":"lib:GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","label":"Rosen Uniqueness (DSC)","kind":"theorem","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html#GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=thm%3Aconstrained-game-vi","summary":"Uniqueness of the pure Nash equilibrium when the weighted pseudo-gradient is strictly monotone (diagonally strictly concave).","statement":"Uniqueness of the pure Nash equilibrium when the weighted pseudo-gradient is strictly monotone (diagonally strictly concave).","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"errataIds":[],"preds":[],"succs":["theorem1"],"isLibrary":true}},"errata":{"uniqueness-zero-params":{"id":"uniqueness-zero-params","kind":"fixed","title":"Theorem 1 uniqueness needs γᵢ > 0 or λᵢ > 0 for each firm","paperRef":"Theorem 1, p. 595","resultId":"theorem1","leanDecl":"MarketingDuopoly.Campaign.theorem1_fails","file":"MarketingDuopoly.lean","line":1378,"printed":"The paper assumes only $\\gamma_i \\ge 0$ and $\\lambda_i \\ge 0$ and states that the pure Nash equilibrium is unique.","issue":"Existence still holds unconditionally (`theorem1_exists`), but uniqueness fails when $\\gamma_i = \\lambda_i = 0$ for both firms because payoffs are identically zero and every feasible profile is Nash.","counterexample":"On a 1-node campaign with $\\gamma_1 = \\gamma_2 = \\lambda_1 = \\lambda_2 = 0$ and $b_i = B_i = 1$, every feasible profile is a Nash equilibrium, refuting uniqueness (existence still holds).","latexFix":"Add the hypothesis that $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm $i \\in \\{1, 2\\}$ to the uniqueness clause of Theorem 1 (and Propositions 1–2).","leanSnippet":"theorem theorem1_fails :\n    ∃ C : Campaign (Fin 1), ¬ ∃! σ, C.game.toStrategicGame.IsNashEquilibrium σ"},"missing-gamma-eq29":{"id":"missing-gamma-eq29","kind":"fixed","title":"Factor γᵢ is missing in equations (27)–(29) and eq. (24) can divide by zero","paperRef":"Proposition 1 & Eq. (29), p. 596","resultId":"eq29","leanDecl":"MarketingDuopoly.Campaign.eq29","file":"MarketingDuopoly.lean","line":901,"printed":"The proof defines $d_{i,n} = \\rho_n(x_{0,n;-i} + a_{-i,n})$ without $\\gamma_i$, and eq. (24) divides by $\\mu_{0;i} + \\lambda_i$ without guarding $\\lambda_i = \\mu_{0;i} = 0$.","issue":"Equations (24), (26), and (29) require $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$; when $\\lambda_i = 0$ and the budget does not bind, $\\mu_{0;i} = 0$ and the optimal spend hits the cap $b_i$.","counterexample":"With $\\gamma_i \\ne 1$, the printed formula (29) gives the wrong multiplier $\\mu$; with $\\lambda_i = 0$ and slack budget, eq. (24) divides by zero.","latexFix":"Define $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \\ne \\emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\\lambda_i + \\mu_{0;i} = 0$.","leanSnippet":"theorem eq29 {μ : ℝ} (hμ : 0 \u003c μ + C.lam i) (hf : ∀ n, a n = C.allocation i μ z n)\n    (hB : ∑ n, a n = C.B i) (hγ : 0 \u003c C.γ i) (hz : ∀ n, 0 ≤ z n) {W₁ W₂ : Finset V}\n    (h₁ : ∀ n, n ∈ W₁ ↔ a n = C.b i) (h₂ : ∀ n, n ∈ W₂ ↔ 0 \u003c a n ∧ a n \u003c C.b i)\n    (hne : W₂.Nonempty) :\n    μ = ((∑ n ∈ W₂, √(C.γ i * C.ρ n * (C.opinion (rival i) n + z n))) /\n      (C.B i - C.b i * W₁.card + W₂.card + ∑ n ∈ W₂, z n)) ^ 2 - C.lam i"},"sorting-remark-false":{"id":"sorting-remark-false","kind":"counterexample","title":"Post-Proposition 1 sorting remark is false as stated","paperRef":"Remark after Prop. 1, p. 596","resultId":"sorting_remark","leanDecl":"MarketingDuopoly.Campaign.sorting_remark_fails","file":"MarketingDuopoly.lean","line":1339,"printed":"The remark claims that sorting agents by increasing $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ orders them by decreasing optimal investment $\\beta_{i,n}$.","issue":"Sorting correctly identifies which agents receive positive investment (below a common threshold), but does not order the magnitudes of positive investments.","counterexample":"2-node campaign with $x_0 \\equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights $\\rho = (38/83, 128/83)$: node 0 has strictly smaller index ($0.5 \u003c 0.625$) yet receives strictly less spend ($a_0 = 1 \u003c 6 = a_1$).","latexFix":"State that sorting by $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ identifies the active set $\\{n : \\beta_{i,n} > 0\\}$ (agents below threshold $1/\\sqrt{\\mu_i + \\lambda_i}$), rather than monotonicity of the spend magnitudes.","leanSnippet":"theorem sorting_remark_fails : ∃ (C : Campaign (Fin 2)) (z a : EuclideanSpace ℝ (Fin 2)),\n    ∑ n, C.ρ n = 2 ∧ z ∈ C.actions .col ∧ C.IsBestResponse .row z a ∧\n      C.sortingIndex .row z 0 \u003c C.sortingIndex .row z 1 ∧ a 0 \u003c a 1"},"prop2-affine-not-proportional":{"id":"prop2-affine-not-proportional","kind":"fixed","title":"Interior spend in Proposition 2 is affine in ρₙ, not proportional","paperRef":"Proposition 2 & Eq. (30), p. 596","resultId":"proposition2","leanDecl":"MarketingDuopoly.Campaign.proposition2_compare","file":"MarketingDuopoly.lean","line":1030,"printed":"The text states that interior equilibrium allocation increases proportionally with $\\rho_n$.","issue":"Equation (30) contains the additive offset $-x_{i,n}$, so spend is affine and increasing in $\\rho_n$ (not proportional unless $x_{i,n} = 0$).","counterexample":"Whenever $x_{i,n} \\in (0, 1)$, doubling $\\rho_n$ does not double $\\sigma_{i,n}$ because of the $-x_{i,n}$ term.","latexFix":"Replace \"increases proportionally with $\\rho_n$\" with \"is affine and strictly increasing in $\\rho_n$ (shifted by $-x_{i,n}$)\"."},"existence-unconditional":{"id":"existence-unconditional","kind":"strengthening","title":"Pure Nash equilibrium existence holds without γᵢ > 0 or λᵢ > 0","paperRef":"Theorem 1 (Existence), p. 595","resultId":"theorem1_exists","leanDecl":"MarketingDuopoly.Campaign.theorem1_exists","file":"MarketingDuopoly.lean","line":586,"printed":"Theorem 1 bundles existence and uniqueness together; fixing uniqueness requires $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm.","issue":"Existence itself holds for all $\\gamma_i \\ge 0, \\lambda_i \\ge 0$ (including zero-payoff degenerate cases) via Debreu–Glicksberg–Fan on compact convex action sets.","counterexample":"Proved unconditionally in `theorem1_exists` using `GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn`, cleanly separating existence from the uniqueness hypothesis.","latexFix":"State existence for all $\\gamma_i, \\lambda_i \\ge 0$, and add $\\gamma_i > 0 \\lor \\lambda_i > 0$ specifically to the uniqueness claim.","leanSnippet":"theorem theorem1_exists (C : Campaign V) :\n    ∃ σ, C.game.toStrategicGame.IsNashEquilibrium σ"}}};
     const stage = document.getElementById('bp-stage');
     const canvas = document.getElementById('bp-canvas');
     const modal = document.getElementById('bp-modal');
@@ -905,7 +1086,8 @@
     }
     for (const btn of document.querySelectorAll('[data-copy]')) {
       btn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy LaTeX', 1500); }
+        const orig = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 1500); }
         catch { btn.textContent = 'Copy failed'; }
       });
     }

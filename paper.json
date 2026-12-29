@@ -201,6 +201,21 @@
       "dependsOn": ["theorem1"]
     }
   ],
+  "blindAuditProtocol": "Generated from `MarketingDuopoly.lean` alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer.",
+  "modelingAssumptions": [
+    {
+      "scope": "Influence weights ρₙ",
+      "paper": "Defines agent influence powers $\\rho = (e^{-TL})^\\top \\mathbf{1}$ from continuous-time Laplacian dynamics $\\dot x = -Lx$.",
+      "lean": "`Campaign` takes any positive vector $\\rho_n > 0$ directly as a structure field, while `Network.sum_opinion_eq` independently proves $\\rho_n > 0$ and $\\sum_n x_n(T) = \\rho^\\top x(0^+)$ from $\\dot x = -Lx$.",
+      "boundary": "Game-theoretic results hold for any positive weights $\\rho_n > 0$ (strictly more general); the network link is proved in the `Network` section."
+    },
+    {
+      "scope": "Best-response dynamics & plots",
+      "paper": "Section III-B / IV analyze convergence of best-response dynamics (21) and numerical simulations.",
+      "lean": "Marked Out of scope; static equilibrium existence, uniqueness, and KKT characterizations are formalized.",
+      "boundary": "Dynamic convergence (21) and numerical figures are not machine-checked here."
+    }
+  ],
   "errata": [
     {
       "id": "uniqueness-zero-params",
@@ -212,9 +227,10 @@
       "file": "MarketingDuopoly.lean",
       "line": 1378,
       "printed": "The paper assumes only $\\gamma_i \\ge 0$ and $\\lambda_i \\ge 0$ and states that the pure Nash equilibrium is unique.",
-      "issue": "When $\\gamma_i = \\lambda_i = 0$ for both firms, payoffs are identically zero and every feasible allocation profile is a Nash equilibrium.",
-      "counterexample": "On a 1-node campaign with $\\gamma_1 = \\gamma_2 = \\lambda_1 = \\lambda_2 = 0$ and $b_i > 0$, all feasible profiles are equilibria.",
-      "latexFix": "Add the hypothesis that $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm $i \\in \\{1, 2\\}$ in Theorem 1 (and Propositions 1–2)."
+      "issue": "Existence still holds unconditionally (`theorem1_exists`), but uniqueness fails when $\\gamma_i = \\lambda_i = 0$ for both firms because payoffs are identically zero and every feasible profile is Nash.",
+      "counterexample": "On a 1-node campaign with $\\gamma_1 = \\gamma_2 = \\lambda_1 = \\lambda_2 = 0$ and $b_i = B_i = 1$, every feasible profile is a Nash equilibrium, refuting uniqueness (existence still holds).",
+      "latexFix": "Add the hypothesis that $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm $i \\in \\{1, 2\\}$ to the uniqueness clause of Theorem 1 (and Propositions 1–2).",
+      "leanSnippet": "theorem theorem1_fails :\n    ∃ C : Campaign (Fin 1), ¬ ∃! σ, C.game.toStrategicGame.IsNashEquilibrium σ"
     },
     {
       "id": "missing-gamma-eq29",
@@ -228,7 +244,8 @@
       "printed": "The proof defines $d_{i,n} = \\rho_n(x_{0,n;-i} + a_{-i,n})$ without $\\gamma_i$, and eq. (24) divides by $\\mu_{0;i} + \\lambda_i$ without guarding $\\lambda_i = \\mu_{0;i} = 0$.",
       "issue": "Equations (24), (26), and (29) require $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$; when $\\lambda_i = 0$ and the budget does not bind, $\\mu_{0;i} = 0$ and the optimal spend hits the cap $b_i$.",
       "counterexample": "With $\\gamma_i \\ne 1$, the printed formula (29) gives the wrong multiplier $\\mu$; with $\\lambda_i = 0$ and slack budget, eq. (24) divides by zero.",
-      "latexFix": "Define $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \\ne \\emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\\lambda_i + \\mu_{0;i} = 0$."
+      "latexFix": "Define $d_{i,n} = \\gamma_i \\rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)–(29), require $W_2 \\ne \\emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\\lambda_i + \\mu_{0;i} = 0$.",
+      "leanSnippet": "theorem eq29 {μ : ℝ} (hμ : 0 < μ + C.lam i) (hf : ∀ n, a n = C.allocation i μ z n)\n    (hB : ∑ n, a n = C.B i) (hγ : 0 < C.γ i) (hz : ∀ n, 0 ≤ z n) {W₁ W₂ : Finset V}\n    (h₁ : ∀ n, n ∈ W₁ ↔ a n = C.b i) (h₂ : ∀ n, n ∈ W₂ ↔ 0 < a n ∧ a n < C.b i)\n    (hne : W₂.Nonempty) :\n    μ = ((∑ n ∈ W₂, √(C.γ i * C.ρ n * (C.opinion (rival i) n + z n))) /\n      (C.B i - C.b i * W₁.card + W₂.card + ∑ n ∈ W₂, z n)) ^ 2 - C.lam i"
     },
     {
       "id": "sorting-remark-false",
@@ -241,8 +258,9 @@
       "line": 1339,
       "printed": "The remark claims that sorting agents by increasing $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ orders them by decreasing optimal investment $\\beta_{i,n}$.",
       "issue": "Sorting correctly identifies which agents receive positive investment (below a common threshold), but does not order the magnitudes of positive investments.",
-      "counterexample": "2-node campaign with $x_0 \\equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights: node 0 has smaller index ($0.5 < 0.625$) but receives strictly less spend ($a_0 = 1 < 6 = a_1$).",
-      "latexFix": "State that sorting by $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ identifies the active set $\\{n : \\beta_{i,n} > 0\\}$ (agents below threshold $1/\\sqrt{\\mu_i + \\lambda_i}$), rather than monotonicity of the spend magnitudes."
+      "counterexample": "2-node campaign with $x_0 \\equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights $\\rho = (38/83, 128/83)$: node 0 has strictly smaller index ($0.5 < 0.625$) yet receives strictly less spend ($a_0 = 1 < 6 = a_1$).",
+      "latexFix": "State that sorting by $(1 + a_{-i,n})/\\sqrt{d_{i,n}}$ identifies the active set $\\{n : \\beta_{i,n} > 0\\}$ (agents below threshold $1/\\sqrt{\\mu_i + \\lambda_i}$), rather than monotonicity of the spend magnitudes.",
+      "leanSnippet": "theorem sorting_remark_fails : ∃ (C : Campaign (Fin 2)) (z a : EuclideanSpace ℝ (Fin 2)),\n    ∑ n, C.ρ n = 2 ∧ z ∈ C.actions .col ∧ C.IsBestResponse .row z a ∧\n      C.sortingIndex .row z 0 < C.sortingIndex .row z 1 ∧ a 0 < a 1"
     },
     {
       "id": "prop2-affine-not-proportional",
@@ -257,6 +275,21 @@
       "issue": "Equation (30) contains the additive offset $-x_{i,n}$, so spend is affine and increasing in $\\rho_n$ (not proportional unless $x_{i,n} = 0$).",
       "counterexample": "Whenever $x_{i,n} \\in (0, 1)$, doubling $\\rho_n$ does not double $\\sigma_{i,n}$ because of the $-x_{i,n}$ term.",
       "latexFix": "Replace \"increases proportionally with $\\rho_n$\" with \"is affine and strictly increasing in $\\rho_n$ (shifted by $-x_{i,n}$)\"."
+    },
+    {
+      "id": "existence-unconditional",
+      "kind": "strengthening",
+      "title": "Pure Nash equilibrium existence holds without γᵢ > 0 or λᵢ > 0",
+      "paperRef": "Theorem 1 (Existence), p. 595",
+      "resultId": "theorem1_exists",
+      "leanDecl": "MarketingDuopoly.Campaign.theorem1_exists",
+      "file": "MarketingDuopoly.lean",
+      "line": 586,
+      "printed": "Theorem 1 bundles existence and uniqueness together; fixing uniqueness requires $\\gamma_i > 0$ or $\\lambda_i > 0$ for each firm.",
+      "issue": "Existence itself holds for all $\\gamma_i \\ge 0, \\lambda_i \\ge 0$ (including zero-payoff degenerate cases) via Debreu–Glicksberg–Fan on compact convex action sets.",
+      "counterexample": "Proved unconditionally in `theorem1_exists` using `GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn`, cleanly separating existence from the uniqueness hypothesis.",
+      "latexFix": "State existence for all $\\gamma_i, \\lambda_i \\ge 0$, and add $\\gamma_i > 0 \\lor \\lambda_i > 0$ specifically to the uniqueness claim.",
+      "leanSnippet": "theorem theorem1_exists (C : Campaign V) :\n    ∃ σ, C.game.toStrategicGame.IsNashEquilibrium σ"
     }
   ]
 }

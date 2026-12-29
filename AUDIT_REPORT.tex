@@ -22,6 +22,8 @@
 \definecolor{bpProvedFill}{HTML}{9CEC8B}
 \definecolor{bpProvedBg}{HTML}{EAF7F0}
 \definecolor{bpProvedStroke}{HTML}{1A7F37}
+\definecolor{bpStrengthBg}{HTML}{E6F7F5}
+\definecolor{bpStrengthStroke}{HTML}{0F766E}
 \definecolor{bpFixedFill}{HTML}{FDE68A}
 \definecolor{bpFixedStroke}{HTML}{B45309}
 \definecolor{bpFixedBg}{HTML}{FEF9E7}
@@ -56,10 +58,11 @@
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
 \textbf{Scorecard:} & 5 proved as stated $\cdot$ 4 proved (fixed) $\cdot$ 2 counterexamples $\cdot$ 1 out of scope \\
+\textbf{Findings:} & 4 discrepancies $\cdot$ 1 strengthening \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{14e5ef2a}) \\
 \textbf{Interactive web:} & \href{https://anthonycouthures.github.io/marketing-duopoly-preview/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://anthonycouthures.github.io/marketing-duopoly-preview/AUDIT_REPORT.html}{Interactive HTML Report} \\
 \textbf{Repository:} & \url{https://github.com/darthpsykoz/marketing-duopoly-lean} \\
-\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Errata (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})}} \\
 \end{tabularx}
 \end{tcolorbox}
 
@@ -126,7 +129,7 @@
 \end{center}
 
 \clearpage
-\section*{Errata, Missing Hypotheses, and Counterexamples}\label{sec:errata}
+\section*{Audit Findings: Discrepancies, Counterexamples, and Strengthenings}\label{sec:errata}
 {\small\color{bpMuted} All items below are stated in the paper's own mathematical notation; formal Lean witnesses appear in each card footer.}
 
 \medskip
@@ -139,14 +142,14 @@
   subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Theorem 1, p. 595 $\cdot$ Hypothesis / formula fixed}
+\tcbsubtitle{Theorem 1, p. 595 $\cdot$ Discrepancy / extra hypothesis}
 \textbf{Printed in paper:} The paper assumes only $\gamma_i \ge 0$ and $\lambda_i \ge 0$ and states that the pure Nash equilibrium is unique.
 
 \medskip
-\textbf{Diagnosis:} On a 1-node campaign with $\gamma_1 = \gamma_2 = \lambda_1 = \lambda_2 = 0$ and $b_i > 0$, all feasible profiles are equilibria.
+\textbf{Exact gap \& diagnosis:} On a 1-node campaign with $\gamma_1 = \gamma_2 = \lambda_1 = \lambda_2 = 0$ and $b_i = B_i = 1$, every feasible profile is a Nash equilibrium, refuting uniqueness (existence still holds).
 
 \medskip
-\textbf{Suggested revision:} Add the hypothesis that $\gamma_i > 0$ or $\lambda_i > 0$ for each firm $i \in \{1, 2\}$ in Theorem 1 (and Propositions 1--2).
+\textbf{Suggested LaTeX revision:} Add the hypothesis that $\gamma_i > 0$ or $\lambda_i > 0$ for each firm $i \in \{1, 2\}$ to the uniqueness clause of Theorem 1 (and Propositions 1--2).
 \tcblower
 {\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1378}{\texttt{theorem1\_\allowbreak fails}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
 \end{tcolorbox}
@@ -162,14 +165,14 @@
   subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Proposition 1 \& Eq. (29), p. 596 $\cdot$ Hypothesis / formula fixed}
+\tcbsubtitle{Proposition 1 \& Eq. (29), p. 596 $\cdot$ Discrepancy / extra hypothesis}
 \textbf{Printed in paper:} The proof defines $d_{i,n} = \rho_n(x_{0,n;-i} + a_{-i,n})$ without $\gamma_i$, and eq. (24) divides by $\mu_{0;i} + \lambda_i$ without guarding $\lambda_i = \mu_{0;i} = 0$.
 
 \medskip
-\textbf{Diagnosis:} With $\gamma_i \ne 1$, the printed formula (29) gives the wrong multiplier $\mu$; with $\lambda_i = 0$ and slack budget, eq. (24) divides by zero.
+\textbf{Exact gap \& diagnosis:} With $\gamma_i \ne 1$, the printed formula (29) gives the wrong multiplier $\mu$; with $\lambda_i = 0$ and slack budget, eq. (24) divides by zero.
 
 \medskip
-\textbf{Suggested revision:} Define $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)--(29), require $W_2 \ne \emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\lambda_i + \mu_{0;i} = 0$.
+\textbf{Suggested LaTeX revision:} Define $d_{i,n} = \gamma_i \rho_n(x_{0,n;-i} + a_{-i,n})$ in (27)--(29), require $W_2 \ne \emptyset$ with binding budget in (29), and set $a_{i,n} = b_i$ when $\lambda_i + \mu_{0;i} = 0$.
 \tcblower
 {\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L901}{\texttt{eq29}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
 \end{tcolorbox}
@@ -189,10 +192,10 @@
 \textbf{Printed in paper:} The remark claims that sorting agents by increasing $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ orders them by decreasing optimal investment $\beta_{i,n}$.
 
 \medskip
-\textbf{Counterexample:} 2-node campaign with $x_0 \equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights: node 0 has smaller index ($0.5 < 0.625$) but receives strictly less spend ($a_0 = 1 < 6 = a_1$).
+\textbf{Machine-checked counterexample:} 2-node campaign with $x_0 \equiv 1/2$, rival spend $z = (0, 9)$, and rescaled influence weights $\rho = (38/83, 128/83)$: node 0 has strictly smaller index ($0.5 < 0.625$) yet receives strictly less spend ($a_0 = 1 < 6 = a_1$).
 
 \medskip
-\textbf{Suggested revision:} State that sorting by $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ identifies the active set $\{n : \beta_{i,n} > 0\}$ (agents below threshold $1/\sqrt{\mu_i + \lambda_i}$), rather than monotonicity of the spend magnitudes.
+\textbf{Suggested LaTeX revision:} State that sorting by $(1 + a_{-i,n})/\sqrt{d_{i,n}}$ identifies the active set $\{n : \beta_{i,n} > 0\}$ (agents below threshold $1/\sqrt{\mu_i + \lambda_i}$), rather than monotonicity of the spend magnitudes.
 \tcblower
 {\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1339}{\texttt{sorting\_\allowbreak remark\_\allowbreak fails}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
 \end{tcolorbox}
@@ -208,16 +211,39 @@
   subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
   breakable
 ]
-\tcbsubtitle{Proposition 2 \& Eq. (30), p. 596 $\cdot$ Hypothesis / formula fixed}
+\tcbsubtitle{Proposition 2 \& Eq. (30), p. 596 $\cdot$ Discrepancy / extra hypothesis}
 \textbf{Printed in paper:} The text states that interior equilibrium allocation increases proportionally with $\rho_n$.
 
 \medskip
-\textbf{Diagnosis:} Whenever $x_{i,n} \in (0, 1)$, doubling $\rho_n$ does not double $\sigma_{i,n}$ because of the $-x_{i,n}$ term.
+\textbf{Exact gap \& diagnosis:} Whenever $x_{i,n} \in (0, 1)$, doubling $\rho_n$ does not double $\sigma_{i,n}$ because of the $-x_{i,n}$ term.
 
 \medskip
-\textbf{Suggested revision:} Replace "increases proportionally with $\rho_n$" with "is affine and strictly increasing in $\rho_n$ (shifted by $-x_{i,n}$)".
+\textbf{Suggested LaTeX revision:} Replace "increases proportionally with $\rho_n$" with "is affine and strictly increasing in $\rho_n$ (shifted by $-x_{i,n}$)".
 \tcblower
 {\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L1030}{\texttt{proposition2\_\allowbreak compare}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpStrengthBg, colframe=bpStrengthStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Pure Nash equilibrium existence holds without $\gamma$$_i$ > 0 or $\lambda$$_i$ > 0},
+  subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Theorem 1 (Existence), p. 595 $\cdot$ Strengthening (weaker hypothesis)}
+\textbf{Stated in paper:} Theorem 1 bundles existence and uniqueness together; fixing uniqueness requires $\gamma_i > 0$ or $\lambda_i > 0$ for each firm.
+
+\medskip
+\textbf{Stronger result proved in Lean:} Proved unconditionally in {\footnotesize\texttt{theorem1\_\allowbreak exists}} using {\footnotesize\texttt{GameTheoryLib.\allowbreak ConstrainedGame.\allowbreak exists\_\allowbreak isNashEquilibrium\_\allowbreak of\_\allowbreak concaveOn}}, cleanly separating existence from the uniqueness hypothesis.
+
+\medskip
+\textbf{Suggested note / revision:} State existence for all $\gamma_i, \lambda_i \ge 0$, and add $\gamma_i > 0 \lor \lambda_i > 0$ specifically to the uniqueness claim.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/darthpsykoz/marketing-duopoly-lean/blob/41303400ec0e76a33b2ba796f54333dcee668c9e/MarketingDuopoly.lean\#L586}{\texttt{theorem1\_\allowbreak exists}} \,(in \texttt{Marketing\allowbreak Duopoly.\allowbreak lean})\par}
 \end{tcolorbox}
 
 
@@ -259,8 +285,36 @@
 \end{tabularx}
 \rowcolors{1}{}{}
 
+\medskip
+\section*{Modeling Assumptions and What Lean Does Not Check}\label{sec:scope}
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Scope} & \textbf{\sffamily Paper vs.\ Lean representation} & \textbf{\sffamily Explicit boundary} \\
+\midrule
+\textbf{Influence weights $\rho$$_n$} & \textbf{Paper:} Defines agent influence powers $\rho = (e^{-TL})^\top \mathbf{1}$ from continuous-time Laplacian dynamics $\dot x = -Lx$.\newline \textbf{Lean:} {\footnotesize\texttt{Campaign}} takes any positive vector $\rho_n > 0$ directly as a structure field, while {\footnotesize\texttt{Network.\allowbreak sum\_\allowbreak opinion\_\allowbreak eq}} independently proves $\rho_n > 0$ and $\sum_n x_n(T) = \rho^\top x(0^+)$ from $\dot x = -Lx$. & Game-theoretic results hold for any positive weights $\rho_n > 0$ (strictly more general); the network link is proved in the {\footnotesize\texttt{Network}} section. \\
+\addlinespace[5pt]
+\textbf{Best-response dynamics \& plots} & \textbf{Paper:} Section III-B / IV analyze convergence of best-response dynamics (21) and numerical simulations.\newline \textbf{Lean:} Marked Out of scope; static equilibrium existence, uniqueness, and KKT characterizations are formalized. & Dynamic convergence (21) and numerical figures are not machine-checked here. \\
+\bottomrule
+\end{tabularx}
+\rowcolors{1}{}{}
+
+\medskip
+\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt, breakable]
+\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+
+\medskip
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\end{tcolorbox}
+
 \clearpage
 \section*{Blind LaTeX Audit}\label{sec:audit}
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+{\small\textbf{Audit protocol:} Generated from {\footnotesize\texttt{MarketingDuopoly.\allowbreak lean}} alone in an independent session without access to Varma et al. (2018), then reviewed against the published IEEE Control Systems Letters paper by the formalizer.}
+\end{tcolorbox}
+
+\medskip
 
 Reconstructed from the comment-free code and the library definitions only. The source paper was not consulted, and proofs were not checked.
 
@@ -461,8 +515,9 @@ $$\frac{U_{\rm row}}{\gamma_{\rm row}}+\frac{U_{\rm col}}{\gamma_{\rm col}}=\sum
 
 
 \clearpage
-\section*{Appendix: Lean Declaration Index}\label{sec:appendix}
-{\small\color{bpMuted} Full Lean 4 identifiers and source locations for reproducibility.}
+\section*{Appendix: Lean Declaration Index and Reproducibility}\label{sec:appendix}
+{\small\textbf{GameTheoryLib foundations reused:} \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html\#GameTheoryLib.ConstrainedGame}{\texttt{Game\allowbreak Theory\allowbreak Lib.\allowbreak Constrained\allowbreak Game}}, \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Existence.html\#GameTheoryLib.ConstrainedGame.exists_isNashEquilibrium_of_concaveOn}{\texttt{exists\_\allowbreak is\allowbreak Nash\allowbreak Equilibrium\_\allowbreak of\_\allowbreak concave\allowbreak On}}, \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/ConcaveVI.html\#GameTheoryLib.ConstrainedGame.isNashEquilibrium_eq_of_strictlyMonotone}{\texttt{is\allowbreak Nash\allowbreak Equilibrium\_\allowbreak eq\_\allowbreak of\_\allowbreak strictly\allowbreak Monotone}}.}\par\medskip
+{\small\color{bpMuted} Full Lean 4 identifiers and source locations for reproducibility. Verify locally with \texttt{lake build} and \texttt{lake env lean Axioms.lean}.}
 
 \medskip
 \footnotesize
